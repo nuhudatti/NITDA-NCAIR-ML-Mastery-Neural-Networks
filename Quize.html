@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Primary Meta Tags -->
+<title>NITDA/NCAIR ML Mastery Portal – Neural Networks Mastery Quiz</title>
+<meta name="title" content="NITDA/NCAIR ML Mastery Portal – Neural Networks Mastery Quiz">
+<meta name="description" content="Test your knowledge of neural networks with the NITDA/NCAIR ML Mastery Quiz. Choose from beginner, intermediate, advanced, and expert levels covering fundamentals, training process, CNNs, RNNs, and advanced topics.">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nuhudatti.github.io/NITDA-NCAIR-ML-Mastery-Neural-Networks/">
+<meta property="og:title" content="NITDA/NCAIR ML Mastery Portal – Neural Networks Mastery Quiz">
+<meta property="og:description" content="Challenge yourself with the NITDA/NCAIR ML Mastery Quiz. From fundamentals to advanced neural networks, test your skills across CNNs, RNNs, and real-world applications.">
+<meta property="og:image" content="Quize.png">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://nuhudatti.github.io/NITDA-NCAIR-ML-Mastery-Neural-Networks/">
+<meta property="twitter:title" content="NITDA/NCAIR ML Mastery Portal – Neural Networks Mastery Quiz">
+<meta property="twitter:description" content="Take the Neural Networks Mastery Quiz and evaluate your AI skills. Covers all levels: Beginner, Intermediate, Advanced, and Expert.">
+<meta property="twitter:image" content="Quize.png">
+
+<!-- Additional SEO -->
+<meta name="keywords" content="Neural Networks Quiz, Machine Learning Quiz, AI Education Nigeria, NITDA ML Mastery, NCAIR AI Training, CNN Quiz, RNN Quiz, Deep Learning Quiz, AI Certification, Neural Network Test">
+<meta name="author" content="NITDA/NCAIR ML Mastery Team">
+<meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<link rel="canonical" href="https://yourdomain.com/neural-networks-quiz">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+            min-height: 100vh;
+        }
+        
+        .header-glow {
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.15);
+        }
+        
+        .quiz-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-container:hover {
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+            height: 8px;
+            border-radius: 4px;
+        }
+        
+        .question-card {
+            transition: all 0.3s ease;
+        }
+        
+        .option {
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border-radius: 12px;
+            padding: 16px;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary);
+        }
+        
+        .option.selected {
+            border-color: var(--primary);
+            background-color: #eff6ff;
+        }
+        
+        .option.correct {
+            border-color: var(--success);
+            background-color: #ecfdf5;
+        }
+        
+        .option.incorrect {
+            border-color: var(--danger);
+            background-color: #fef2f2;
+        }
+        
+        .badge {
+            animation: popIn 0.6s ease-out;
+            border-radius: 50px;
+            padding: 8px 16px;
+            font-weight: 600;
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            opacity: 0;
+            pointer-events: none;
+            animation: confettiFall 5s ease-in-out forwards;
+        }
+        
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        .score-display {
+            transition: all 0.5s ease;
+            background: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 100%);
+            border-radius: 16px;
+        }
+        
+        .category-pill {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .category-pill:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary) 0%, #059669 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        .floating-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .score-counter {
+            font-variant-numeric: tabular-nums;
+            transition: all 0.5s ease;
+        }
+        
+        .review-item {
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .review-item.correct {
+            border-left-color: var(--success);
+        }
+        
+        .review-item.incorrect {
+            border-left-color: var(--danger);
+        }
+        
+        .nav-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-4 px-6 sticky top-0 z-50 header-glow">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center mb-4 md:mb-0">
+                <div class="bg-white rounded-lg p-2 mr-3">
+                    <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="#F59E0B"/>
+                        <path d="M10 10H30V30H10V10Z" fill="white"/>
+                        <path d="M15 15H25V25H15V15Z" fill="#2563EB"/>
+                    </svg>
+                </div>
+                <h1 class="text-xl font-bold">NITDA/NCAIR ML Mastery Portal</h1>
+            </div>
+            <nav>
+                <!-- <ul class="flex space-x-4 md:space-x-6">
+                    <li><a href="#" class="hover:text-blue-200 transition"><i class="fas fa-home mr-1"></i> Home</a></li>
+                    <li><a href="#" class="hover:text-blue-200 transition"><i class="fas fa-book mr-1"></i> Courses</a></li>
+                    <li><a href="#" class="hover:text-blue-200 transition"><i class="fas fa-graduation-cap mr-1"></i> Learning Path</a></li>
+                    <li><a href="#" class="hover:text-blue-200 transition"><i class="fas fa-download mr-1"></i> Resources</a></li>
+                </ul> -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Neural Networks Mastery Quiz</h2>
+                <p class="text-gray-600 text-lg">Test your knowledge with our comprehensive quiz featuring questions across all neural network topics</p>
+                
+                <div class="mt-8 flex justify-center">
+                    <div class="floating-icon bg-white p-4 rounded-full shadow-lg">
+                        <i class="fas fa-brain text-blue-500 text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quiz Selection -->
+            <div id="quiz-selection" class="quiz-container p-8 mb-12" id="Q">
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">Select Quiz Category</h3>
+                <p class="text-gray-600 mb-6">Choose a category to start testing your knowledge</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="category-pill bg-gradient-to-br from-blue-50 to-blue-100 text-center" data-category="all">
+                        <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white mx-auto mb-4">
+                            <i class="fas fa-brain text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-lg">All Topics</h4>
+                        <p class="text-gray-600">25 questions</p>
+                        <div class="mt-4 bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full inline-block">
+                            Comprehensive
+                        </div>
+                    </div>
+                    
+                    <div class="category-pill bg-gradient-to-br from-green-50 to-green-100 text-center" data-category="fundamentals">
+                        <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white mx-auto mb-4">
+                            <i class="fas fa-shapes text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-lg">Fundamentals</h4>
+                        <p class="text-gray-600">5 questions</p>
+                        <div class="mt-4 bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full inline-block">
+                            Beginner
+                        </div>
+                    </div>
+                    
+                    <div class="category-pill bg-gradient-to-br from-purple-50 to-purple-100 text-center" data-category="training">
+                        <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white mx-auto mb-4">
+                            <i class="fas fa-cogs text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-lg">Training Process</h4>
+                        <p class="text-gray-600">5 questions</p>
+                        <div class="mt-4 bg-purple-100 text-purple-800 text-xs font-medium px-2.5 py-0.5 rounded-full inline-block">
+                            Intermediate
+                        </div>
+                    </div>
+                    
+                    <div class="category-pill bg-gradient-to-br from-red-50 to-red-100 text-center" data-category="cnn">
+                        <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center text-white mx-auto mb-4">
+                            <i class="fas fa-image text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-lg">CNNs</h4>
+                        <p class="text-gray-600">5 questions</p>
+                        <div class="mt-4 bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full inline-block">
+                            Advanced
+                        </div>
+                    </div>
+                    
+                    <div class="category-pill bg-gradient-to-br from-yellow-50 to-yellow-100 text-center" data-category="rnn">
+                        <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center text-white mx-auto mb-4">
+                            <i class="fas fa-redo text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-lg">RNNs</h4>
+                        <p class="text-gray-600">5 questions</p>
+                        <div class="mt-4 bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full inline-block">
+                            Advanced
+                        </div>
+                    </div>
+                    
+                    <div class="category-pill bg-gradient-to-br from-indigo-50 to-indigo-100 text-center" data-category="advanced">
+                        <div class="w-16 h-16 bg-indigo-500 rounded-full flex items-center justify-center text-white mx-auto mb-4">
+                            <i class="fas fa-rocket text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-lg">Advanced Topics</h4>
+                        <p class="text-gray-600">5 questions</p>
+                        <div class="mt-4 bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded-full inline-block">
+                            Expert
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <button id="start-quiz" class="btn-primary">
+                        <i class="fas fa-play-circle mr-2"></i> Start Quiz
+                    </button>
+                    <button id="back-to-main" class="ml-4 text-blue-600 hover:text-blue-800 font-medium">
+                        <i class="fas fa-arrow-left mr-2"></i> Back to Main
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Quiz Interface -->
+            <div id="quiz-interface" class="quiz-container hidden">
+                <!-- Progress Bar -->
+                <div class="bg-gray-200 h-2">
+                    <div id="quiz-progress" class="progress-bar bg-blue-600 h-2 w-0"></div>
+                </div>
+                
+                <!-- Quiz Header -->
+                <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+                    <div>
+                        <h3 id="quiz-category" class="text-lg font-bold text-gray-800">Neural Networks Fundamentals</h3>
+                        <p id="quiz-progress-text" class="text-sm text-gray-600">Question 1 of 5</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm text-gray-600">Score: <span id="quiz-score" class="font-bold score-counter">0</span>%</p>
+                        <p id="quiz-accuracy" class="text-xs text-gray-500">Accuracy: 0%</p>
+                    </div>
+                </div>
+                
+                <!-- Question Card -->
+                <div class="p-6">
+                    <div id="question-container" class="question-card mb-6">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4">What is the basic building block of a neural network called?</h4>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="option" data-index="0">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 rounded-full border-2 border-gray-300 flex items-center justify-center mr-3 option-indicator">
+                                        <span class="text-gray-500">A</span>
+                                    </div>
+                                    <p>Neuron</p>
+                                </div>
+                            </div>
+                            <div class="option" data-index="1">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 rounded-full border-2 border-gray-300 flex items-center justify-center mr-3 option-indicator">
+                                        <span class="text-gray-500">B</span>
+                                    </div>
+                                    <p>Node</p>
+                                </div>
+                            </div>
+                            <div class="option" data-index="2">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 rounded-full border-2 border-gray-300 flex items-center justify-center mr-3 option-indicator">
+                                        <span class="text-gray-500">C</span>
+                                    </div>
+                                    <p>Processor</p>
+                                </div>
+                            </div>
+                            <div class="option" data-index="3">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 rounded-full border-2 border-gray-300 flex items-center justify-center mr-3 option-indicator">
+                                        <span class="text-gray-500">D</span>
+                                    </div>
+                                    <p>Cell</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Feedback Section -->
+                    <div id="feedback-container" class="hidden p-4 rounded-lg mb-6">
+                        <div id="correct-feedback" class="hidden bg-green-50 text-green-800 p-4 rounded-lg border border-green-200">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 text-xl mr-2"></i>
+                                <p class="font-bold">Correct!</p>
+                            </div>
+                            <p class="mt-2">Yes, the basic building block of a neural network is called a neuron, inspired by biological neurons.</p>
+                        </div>
+                        <div id="incorrect-feedback" class="hidden bg-red-50 text-red-800 p-4 rounded-lg border border-red-200">
+                            <div class="flex items-center">
+                                <i class="fas fa-times-circle text-red-500 text-xl mr-2"></i>
+                                <p class="font-bold">Incorrect</p>
+                            </div>
+                            <p class="mt-2">The correct answer is <span class="font-bold">Neuron</span>. The basic building block of a neural network is called a neuron, inspired by biological neurons.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation Buttons -->
+                    <div class="flex justify-between">
+                        <button id="prev-question" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg font-medium transition nav-btn">
+                            <i class="fas fa-arrow-left mr-2"></i> Previous
+                        </button>
+                        <button id="submit-answer" class="btn-primary nav-btn">
+                            Submit Answer <i class="fas fa-check-circle ml-2"></i>
+                        </button>
+                        <button id="next-question" class="btn-primary nav-btn hidden">
+                            Next Question <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Results Screen -->
+            <div id="results-screen" class="quiz-container hidden p-8">
+                <div class="text-center mb-6">
+                    <div class="w-24 h-24 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center text-white mx-auto mb-4 pulse">
+                        <i class="fas fa-trophy text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Quiz Completed!</h3>
+                    <p class="text-gray-600">You've completed the Neural Networks Mastery Quiz</p>
+                </div>
+                
+                <div class="score-display p-6 rounded-lg mb-6">
+                    <div class="text-center mb-4">
+                        <span class="text-6xl font-bold text-blue-600 score-counter" id="final-score">0</span>
+                        <span class="text-2xl text-blue-600">%</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div>
+                            <p class="text-sm text-gray-600">Correct</p>
+                            <p class="text-2xl font-bold text-green-600 score-counter" id="correct-answers">0</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Incorrect</p>
+                            <p class="text-2xl font-bold text-red-600 score-counter" id="incorrect-answers">0</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600">Skipped</p>
+                            <p class="text-2xl font-bold text-yellow-600 score-counter" id="skipped-questions">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-8">
+                    <h4 class="text-lg font-bold text-gray-800 mb-4">Achievement Badges</h4>
+                    <div class="flex flex-wrap justify-center gap-4" id="badges-container">
+                        <!-- Badges will be added here -->
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+                    <button id="review-quiz" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg font-medium transition nav-btn">
+                        <i class="fas fa-redo mr-2"></i> Review Quiz
+                    </button>
+                    <button id="new-quiz" class="btn-primary nav-btn">
+                        <i class="fas fa-plus mr-2"></i> New Quiz
+                    </button>
+                    <button id="share-results" class="btn-secondary nav-btn">
+                        <i class="fas fa-share-alt mr-2"></i> Share Results
+                    </button>
+                </div>
+                
+                <!-- Review Section -->
+                <div id="review-section" class="hidden">
+                    <h4 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Quiz Review</h4>
+                    <div id="review-questions" class="space-y-6">
+                        <!-- Review questions will be added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4">NITDA/NCAIR ML Mastery Portal</h3>
+                    <p class="text-gray-400">A revolutionary educational platform for building Nigeria's AI capabilities through comprehensive machine learning education.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Courses</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Learning Path</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Resources</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact</h3>
+                    <p class="text-gray-400 mb-2"><i class="fas fa-map-marker-alt mr-2"></i> Abuja, Nigeria</p>
+                    <p class="text-gray-400 mb-2"><i class="fas fa-envelope mr-2"></i> nuhumuhammaddatti@gmail.com</p>
+                    <p class="text-gray-400"><i class="fas fa-phone mr-2"></i> +234 808 844 0095</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 NITDA/NCAIR. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Quiz data - 5 questions for each category
+            const quizData = [
+                // Fundamentals (5 questions)
+                {
+                    id: 1,
+                    category: 'fundamentals',
+                    question: 'What is the basic building block of a neural network called?',
+                    options: ['Neuron', 'Node', 'Processor', 'Cell'],
+                    answer: 0,
+                    explanation: 'The basic building block of a neural network is called a neuron, inspired by biological neurons in the brain.'
+                },
+                {
+                    id: 2,
+                    category: 'fundamentals',
+                    question: 'Which of these is NOT a type of neural network layer?',
+                    options: ['Convolutional Layer', 'Pooling Layer', 'Aggregation Layer', 'Recurrent Layer'],
+                    answer: 2,
+                    explanation: 'Aggregation Layer is not a standard type of neural network layer. Common layers include Input, Hidden, Output, Convolutional, Pooling, and Recurrent layers.'
+                },
+                {
+                    id: 3,
+                    category: 'fundamentals',
+                    question: 'What is the purpose of an activation function in a neural network?',
+                    options: [
+                        'To introduce non-linearity into the network',
+                        'To speed up the training process',
+                        'To reduce the number of parameters',
+                        'To initialize the weights'
+                    ],
+                    answer: 0,
+                    explanation: 'Activation functions introduce non-linearity into the network, allowing it to learn complex patterns and relationships in data.'
+                },
+                {
+                    id: 4,
+                    category: 'fundamentals',
+                    question: 'Which of these is a commonly used activation function?',
+                    options: ['Sigmoid', 'Quadratic', 'Linear', 'Cubic'],
+                    answer: 0,
+                    explanation: 'Sigmoid is a commonly used activation function, especially in the output layer for binary classification problems.'
+                },
+                {
+                    id: 5,
+                    category: 'fundamentals',
+                    question: 'What does the term "deep" refer to in deep learning?',
+                    options: [
+                        'The number of hidden layers in the network',
+                        'The complexity of the mathematical operations',
+                        'The amount of data required for training',
+                        'The difficulty in understanding the models'
+                    ],
+                    answer: 0,
+                    explanation: 'The term "deep" in deep learning refers to neural networks with multiple (many) hidden layers.'
+                },
+                
+                // Training Process (5 questions)
+                {
+                    id: 6,
+                    category: 'training',
+                    question: 'What is the process of adjusting weights in a neural network called?',
+                    options: ['Training', 'Validation', 'Testing', 'Compilation'],
+                    answer: 0,
+                    explanation: 'Training is the process of adjusting the weights of a neural network based on the input data to minimize the loss function.'
+                },
+                {
+                    id: 7,
+                    category: 'training',
+                    question: 'Which algorithm is commonly used for training neural networks?',
+                    options: ['Backpropagation', 'Forward propagation', 'Backward elimination', 'Forward selection'],
+                    answer: 0,
+                    explanation: 'Backpropagation is the algorithm commonly used for training neural networks, where errors are propagated backward through the network to adjust weights.'
+                },
+                {
+                    id: 8,
+                    category: 'training',
+                    question: 'What is the purpose of a loss function in neural network training?',
+                    options: [
+                        'To measure how well the model is performing',
+                        'To initialize the weights',
+                        'To select the best activation function',
+                        'To determine the learning rate'
+                    ],
+                    answer: 0,
+                    explanation: 'The loss function measures how well the model is performing by quantifying the difference between predictions and actual values.'
+                },
+                {
+                    id: 9,
+                    category: 'training',
+                    question: 'Which of these is a common loss function for regression problems?',
+                    options: ['Mean Squared Error', 'Cross-Entropy', 'Hinge Loss', 'Kullback-Leibler Divergence'],
+                    answer: 0,
+                    explanation: 'Mean Squared Error is a common loss function for regression problems, while Cross-Entropy is typically used for classification.'
+                },
+                {
+                    id: 10,
+                    category: 'training',
+                    question: 'What is the purpose of the learning rate in training?',
+                    options: [
+                        'To control the step size during optimization',
+                        'To determine the number of layers',
+                        'To set the number of training epochs',
+                        'To initialize the weights'
+                    ],
+                    answer: 0,
+                    explanation: 'The learning rate controls the step size during optimization, determining how much to update the weights in each iteration.'
+                },
+                
+                // CNNs (5 questions)
+                {
+                    id: 11,
+                    category: 'cnn',
+                    question: 'What is the primary purpose of a convolutional layer in a CNN?',
+                    options: [
+                        'To detect features or patterns in input data',
+                        'To reduce the dimensionality of the input',
+                        'To classify the input into categories',
+                        'To normalize the input data'
+                    ],
+                    answer: 0,
+                    explanation: 'The primary purpose of a convolutional layer is to detect features or patterns in the input data using filters.'
+                },
+                {
+                    id: 12,
+                    category: 'cnn',
+                    question: 'What operation does a convolutional layer perform?',
+                    options: [
+                        'Convolution',
+                        'Pooling',
+                        'Flattening',
+                        'Activation'
+                    ],
+                    answer: 0,
+                    explanation: 'A convolutional layer performs the convolution operation, applying filters to the input to create feature maps.'
+                },
+                {
+                    id: 13,
+                    category: 'cnn',
+                    question: 'What is the purpose of pooling layers in CNNs?',
+                    options: [
+                        'To reduce spatial dimensions and control overfitting',
+                        'To increase the number of parameters',
+                        'To introduce non-linearity',
+                        'To normalize the input data'
+                    ],
+                    answer: 0,
+                    explanation: 'Pooling layers reduce spatial dimensions and help control overfitting by providing translational invariance.'
+                },
+                {
+                    id: 14,
+                    category: 'cnn',
+                    question: 'Which of these is a common pooling operation?',
+                    options: ['Max Pooling', 'Mean Pooling', 'Min Pooling', 'Sum Pooling'],
+                    answer: 0,
+                    explanation: 'Max Pooling is the most common pooling operation, which takes the maximum value from each region of the feature map.'
+                },
+                {
+                    id: 15,
+                    category: 'cnn',
+                    question: 'What is the typical use case for CNNs?',
+                    options: [
+                        'Image recognition and processing',
+                        'Time series forecasting',
+                        'Text generation',
+                        'Reinforcement learning'
+                    ],
+                    answer: 0,
+                    explanation: 'CNNs are primarily used for image recognition and processing tasks due to their ability to capture spatial hierarchies.'
+                },
+                
+                // RNNs (5 questions)
+                {
+                    id: 16,
+                    category: 'rnn',
+                    question: 'What makes RNNs suitable for sequence data?',
+                    options: [
+                        'Their ability to maintain internal memory',
+                        'Their large number of parameters',
+                        'Their use of convolutional operations',
+                        'Their simple architecture'
+                    ],
+                    answer: 0,
+                    explanation: 'RNNs are suitable for sequence data because they can maintain internal memory of previous inputs in the sequence.'
+                },
+                {
+                    id: 17,
+                    category: 'rnn',
+                    question: 'Which of these is a common issue with standard RNNs?',
+                    options: [
+                        'Vanishing gradient problem',
+                        'Exploding parameters problem',
+                        'Overfitting problem',
+                        'Underfitting problem'
+                    ],
+                    answer: 0,
+                    explanation: 'The vanishing gradient problem is a common issue with standard RNNs, making it difficult to learn long-range dependencies.'
+                },
+                {
+                    id: 18,
+                    category: 'rnn',
+                    question: 'Which RNN variant was designed to address the vanishing gradient problem?',
+                    options: ['LSTM', 'GRU', 'Both LSTM and GRU', 'Simple RNN'],
+                    answer: 2,
+                    explanation: 'Both LSTM (Long Short-Term Memory) and GRU (Gated Recurrent Unit) were designed to address the vanishing gradient problem in standard RNNs.'
+                },
+                {
+                    id: 19,
+                    category: 'rnn',
+                    question: 'What is the typical use case for RNNs?',
+                    options: [
+                        'Time series analysis and natural language processing',
+                        'Image classification',
+                        'Tabular data processing',
+                        'Anomaly detection in images'
+                    ],
+                    answer: 0,
+                    explanation: 'RNNs are typically used for time series analysis and natural language processing tasks due to their ability to handle sequential data.'
+                },
+                {
+                    id: 20,
+                    category: 'rnn',
+                    question: 'What does LSTM stand for?',
+                    options: [
+                        'Long Short-Term Memory',
+                        'Long Simple Term Memory',
+                        'Linear Short-Term Memory',
+                        'Long Standard Term Memory'
+                    ],
+                    answer: 0,
+                    explanation: 'LSTM stands for Long Short-Term Memory, which is a type of recurrent neural network architecture.'
+                },
+                
+                // Advanced Topics (5 questions)
+                {
+                    id: 21,
+                    category: 'advanced',
+                    question: 'What is the primary innovation in Transformer architectures?',
+                    options: [
+                        'Self-attention mechanism',
+                        'Convolutional layers',
+                        'Recurrent connections',
+                        'Pooling operations'
+                    ],
+                    answer: 0,
+                    explanation: 'The self-attention mechanism is the primary innovation in Transformer architectures, allowing the model to weigh the importance of different parts of the input.'
+                },
+                {
+                    id: 22,
+                    category: 'advanced',
+                    question: 'Which of these is a type of generative model?',
+                    options: [
+                        'GAN (Generative Adversarial Network)',
+                        'CNN (Convolutional Neural Network)',
+                        'RNN (Recurrent Neural Network)',
+                        'MLP (Multilayer Perceptron)'
+                    ],
+                    answer: 0,
+                    explanation: 'GAN (Generative Adversarial Network) is a type of generative model that can create new data samples similar to the training data.'
+                },
+                {
+                    id: 23,
+                    category: 'advanced',
+                    question: 'What does GAN stand for?',
+                    options: [
+                        'Generative Adversarial Network',
+                        'General Adversarial Network',
+                        'Generative Advanced Network',
+                        'General Advanced Network'
+                    ],
+                    answer: 0,
+                    explanation: 'GAN stands for Generative Adversarial Network, which consists of two neural networks (generator and discriminator) competing against each other.'
+                },
+                {
+                    id: 24,
+                    category: 'advanced',
+                    question: 'Which architecture is primarily used for natural language processing tasks like translation?',
+                    options: [
+                        'Transformer',
+                        'CNN',
+                        'Simple RNN',
+                        'Autoencoder'
+                    ],
+                    answer: 0,
+                    explanation: 'Transformer architecture is primarily used for natural language processing tasks like translation, thanks to its self-attention mechanism.'
+                },
+                {
+                    id: 25,
+                    category: 'advanced',
+                    question: 'What is the purpose of dropout in neural networks?',
+                    options: [
+                        'To prevent overfitting',
+                        'To speed up training',
+                        'To initialize weights',
+                        'To increase model capacity'
+                    ],
+                    answer: 0,
+                    explanation: 'Dropout is a regularization technique used to prevent overfitting by randomly disabling neurons during training.'
+                }
+            ];
+
+            // Quiz state
+            let currentQuestions = [];
+            let currentQuestionIndex = 0;
+            let userAnswers = [];
+            let userScore = 0;
+            let quizStarted = false;
+            let selectedCategory = '';
+            let answerSubmitted = false;
+            
+            // DOM elements
+            const quizSelection = document.getElementById('quiz-selection');
+            const quizInterface = document.getElementById('quiz-interface');
+            const resultsScreen = document.getElementById('results-screen');
+            const quizProgress = document.getElementById('quiz-progress');
+            const quizProgressText = document.getElementById('quiz-progress-text');
+            const quizCategory = document.getElementById('quiz-category');
+            const quizScore = document.getElementById('quiz-score');
+            const quizAccuracy = document.getElementById('quiz-accuracy');
+            const questionContainer = document.getElementById('question-container');
+            const feedbackContainer = document.getElementById('feedback-container');
+            const correctFeedback = document.getElementById('correct-feedback');
+            const incorrectFeedback = document.getElementById('incorrect-feedback');
+            const prevQuestionButton = document.getElementById('prev-question');
+            const submitAnswerButton = document.getElementById('submit-answer');
+            const nextQuestionButton = document.getElementById('next-question');
+            const finalScore = document.getElementById('final-score');
+            const correctAnswers = document.getElementById('correct-answers');
+            const incorrectAnswers = document.getElementById('incorrect-answers');
+            const skippedQuestions = document.getElementById('skipped-questions');
+            const badgesContainer = document.getElementById('badges-container');
+            const reviewQuizButton = document.getElementById('review-quiz');
+            const newQuizButton = document.getElementById('new-quiz');
+            const shareResultsButton = document.getElementById('share-results');
+            const startQuizButton = document.getElementById('start-quiz');
+            const backToMainButton = document.getElementById('back-to-main');
+            const reviewSection = document.getElementById('review-section');
+            const reviewQuestions = document.getElementById('review-questions');
+            
+            // Category selection
+            const categoryPills = document.querySelectorAll('.category-pill');
+            categoryPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    // Remove previous selections
+                    categoryPills.forEach(p => p.classList.remove('ring-2', 'ring-blue-500'));
+                    
+                    // Select this category
+                    pill.classList.add('ring-2', 'ring-blue-500');
+                    selectedCategory = pill.getAttribute('data-category');
+                });
+            });
+            
+            // Start quiz button
+            startQuizButton.addEventListener('click', () => {
+                if (!selectedCategory) {
+                    alert('Please select a category first!');
+                    return;
+                }
+                
+                startQuiz(selectedCategory);
+            });
+            
+            // Back to main button
+            backToMainButton.addEventListener('click', () => {
+                quizSelection.classList.remove('hidden');
+                quizInterface.classList.add('hidden');
+                resultsScreen.classList.add('hidden');
+            });
+            
+            // Start quiz with selected category
+            function startQuiz(category) {
+                // Filter questions based on category
+                if (category === 'all') {
+                    currentQuestions = [...quizData];
+                } else {
+                    currentQuestions = quizData.filter(q => q.category === category);
+                }
+                
+                // Shuffle questions
+                currentQuestions = shuffleArray(currentQuestions);
+                
+                // Initialize user answers
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                userScore = 0;
+                answerSubmitted = false;
+                
+                // Update UI
+                quizSelection.classList.add('hidden');
+                quizInterface.classList.remove('hidden');
+                resultsScreen.classList.add('hidden');
+                
+                // Set category title
+                const categoryTitles = {
+                    'all': 'All Neural Network Topics',
+                    'fundamentals': 'Neural Network Fundamentals',
+                    'training': 'Neural Network Training Process',
+                    'cnn': 'Convolutional Neural Networks',
+                    'rnn': 'Recurrent Neural Networks',
+                    'advanced': 'Advanced Neural Network Architectures'
+                };
+                quizCategory.textContent = categoryTitles[category];
+                
+                // Start with first question
+                currentQuestionIndex = 0;
+                quizStarted = true;
+                displayQuestion();
+                updateProgress();
+            }
+            
+            // Display current question
+            function displayQuestion() {
+                const question = currentQuestions[currentQuestionIndex];
+                
+                // Update progress text
+                quizProgressText.textContent = `Question ${currentQuestionIndex + 1} of ${currentQuestions.length}`;
+                
+                // Create question HTML
+                questionContainer.innerHTML = `
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">${question.question}</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${question.options.map((option, index) => `
+                            <div class="option" data-index="${index}">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 rounded-full border-2 border-gray-300 flex items-center justify-center mr-3 option-indicator">
+                                        <span class="text-gray-500">${String.fromCharCode(65 + index)}</span>
+                                    </div>
+                                    <p>${option}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                // Add event listeners to options
+                const options = questionContainer.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.addEventListener('click', () => {
+                        if (answerSubmitted) return;
+                        
+                        // Remove previous selections
+                        options.forEach(opt => {
+                            opt.classList.remove('selected', 'correct', 'incorrect');
+                        });
+                        
+                        // Select this option
+                        option.classList.add('selected');
+                        
+                        // Store answer
+                        const selectedIndex = parseInt(option.getAttribute('data-index'));
+                        userAnswers[currentQuestionIndex] = selectedIndex;
+                    });
+                });
+                
+                // If user already answered this question, show their selection
+                if (userAnswers[currentQuestionIndex] !== null) {
+                    options[userAnswers[currentQuestionIndex]].classList.add('selected');
+                }
+                
+                // Hide feedback and reset button state
+                feedbackContainer.classList.add('hidden');
+                submitAnswerButton.classList.remove('hidden');
+                nextQuestionButton.classList.add('hidden');
+                answerSubmitted = false;
+                
+                // Update navigation buttons
+                updateNavigation();
+            }
+            
+            // Submit answer
+            submitAnswerButton.addEventListener('click', () => {
+                if (userAnswers[currentQuestionIndex] === null) {
+                    alert('Please select an answer before submitting.');
+                    return;
+                }
+                
+                if (answerSubmitted) return;
+                
+                answerSubmitted = true;
+                const selectedIndex = userAnswers[currentQuestionIndex];
+                const question = currentQuestions[currentQuestionIndex];
+                const isCorrect = selectedIndex === question.answer;
+                
+                // Show feedback
+                showFeedback(selectedIndex);
+                
+                // Update score if correct
+                if (isCorrect) {
+                    userScore++;
+                }
+                
+                // Update UI
+                submitAnswerButton.classList.add('hidden');
+                nextQuestionButton.classList.remove('hidden');
+                
+                // Update score display
+                updateScore();
+            });
+            
+            // Show feedback for answer
+            function showFeedback(selectedIndex) {
+                const question = currentQuestions[currentQuestionIndex];
+                const isCorrect = selectedIndex === question.answer;
+                
+                // Show appropriate feedback
+                if (isCorrect) {
+                    correctFeedback.classList.remove('hidden');
+                    incorrectFeedback.classList.add('hidden');
+                } else {
+                    correctFeedback.classList.add('hidden');
+                    incorrectFeedback.classList.remove('hidden');
+                    
+                    // Update explanation with correct answer
+                    const correctOption = question.options[question.answer];
+                    incorrectFeedback.querySelector('span').textContent = correctOption;
+                    incorrectFeedback.querySelector('p:last-child').innerHTML = 
+                        `The correct answer is <span class="font-bold">${correctOption}</span>. ${question.explanation}`;
+                }
+                
+                // Show feedback container
+                feedbackContainer.classList.remove('hidden');
+                
+                // Highlight correct and incorrect answers
+                const options = questionContainer.querySelectorAll('.option');
+                options.forEach((option, index) => {
+                    if (index === question.answer) {
+                        option.classList.add('correct');
+                    } else if (index === selectedIndex && index !== question.answer) {
+                        option.classList.add('incorrect');
+                    }
+                });
+            }
+            
+            // Update progress bar
+            function updateProgress() {
+                const progress = ((currentQuestionIndex + 1) / currentQuestions.length) * 100;
+                quizProgress.style.width = `${progress}%`;
+            }
+            
+            // Update score display
+            function updateScore() {
+                const answeredQuestions = userAnswers.filter(a => a !== null).length;
+                const score = answeredQuestions > 0 ? Math.round((userScore / answeredQuestions) * 100) : 0;
+                const accuracy = answeredQuestions > 0 ? Math.round((userScore / answeredQuestions) * 100) : 0;
+                
+                // Update score display
+                quizScore.textContent = score;
+                quizAccuracy.textContent = `Accuracy: ${accuracy}%`;
+            }
+            
+            // Update navigation buttons state
+            function updateNavigation() {
+                // Previous button
+                if (currentQuestionIndex === 0) {
+                    prevQuestionButton.disabled = true;
+                    prevQuestionButton.classList.add('opacity-50', 'cursor-not-allowed');
+                } else {
+                    prevQuestionButton.disabled = false;
+                    prevQuestionButton.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+                
+                // Next button
+                if (currentQuestionIndex === currentQuestions.length - 1) {
+                    nextQuestionButton.innerHTML = 'Finish Quiz <i class="fas fa-flag-checkered ml-2"></i>';
+                } else {
+                    nextQuestionButton.innerHTML = 'Next Question <i class="fas fa-arrow-right ml-2"></i>';
+                }
+            }
+            
+            // Navigate to previous question
+            prevQuestionButton.addEventListener('click', () => {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    displayQuestion();
+                    updateProgress();
+                }
+            });
+            
+            // Navigate to next question or finish quiz
+            nextQuestionButton.addEventListener('click', () => {
+                if (currentQuestionIndex < currentQuestions.length - 1) {
+                    currentQuestionIndex++;
+                    displayQuestion();
+                    updateProgress();
+                } else {
+                    finishQuiz();
+                }
+            });
+            
+            // Finish quiz and show results
+            function finishQuiz() {
+                quizInterface.classList.add('hidden');
+                resultsScreen.classList.remove('hidden');
+                
+                // Calculate results
+                const totalQuestions = currentQuestions.length;
+                const answeredQuestions = userAnswers.filter(a => a !== null).length;
+                const correctCount = userScore;
+                const incorrectCount = answeredQuestions - correctCount;
+                const skippedCount = totalQuestions - answeredQuestions;
+                const score = Math.round((correctCount / totalQuestions) * 100);
+                
+                // Update results display
+                finalScore.textContent = score;
+                correctAnswers.textContent = correctCount;
+                incorrectAnswers.textContent = incorrectCount;
+                skippedQuestions.textContent = skippedCount;
+                
+                // Award badges based on performance
+                awardBadges(score, correctCount);
+                
+                // Create confetti effect for good scores
+                if (score >= 80) {
+                    createConfetti();
+                }
+            }
+            
+            // Award badges based on performance
+            function awardBadges(score, correctCount) {
+                badgesContainer.innerHTML = '';
+                
+                // Speed badge (if completed quickly)
+                const speedBadge = {
+                    title: 'Speed Runner',
+                    icon: 'fa-bolt',
+                    bgColor: 'bg-yellow-100',
+                    textColor: 'text-yellow-800',
+                    description: 'Completed the quiz in record time!'
+                };
+                
+                // Accuracy badge
+                let accuracyBadge = null;
+                if (score === 100) {
+                    accuracyBadge = {
+                        title: 'Perfect Score',
+                        icon: 'fa-star',
+                        bgColor: 'bg-purple-100',
+                        textColor: 'text-purple-800',
+                        description: 'Got every question correct!'
+                    };
+                } else if (score >= 90) {
+                    accuracyBadge = {
+                        title: 'Expert Level',
+                        icon: 'fa-medal',
+                        bgColor: 'bg-blue-100',
+                        textColor: 'text-blue-800',
+                        description: 'Scored 90% or higher!'
+                    };
+                } else if (score >= 80) {
+                    accuracyBadge = {
+                        title: 'Great Job',
+                        icon: 'fa-trophy',
+                        bgColor: 'bg-green-100',
+                        textColor: 'text-green-800',
+                        description: 'Scored 80% or higher!'
+                    };
+                } else if (score >= 70) {
+                    accuracyBadge = {
+                        title: 'Good Effort',
+                        icon: 'fa-award',
+                        bgColor: 'bg-indigo-100',
+                        textColor: 'text-indigo-800',
+                        description: 'Scored 70% or higher!'
+                    };
+                }
+                
+                // Persistence badge
+                const persistenceBadge = {
+                    title: 'Persistence',
+                    icon: 'fa-hourglass-half',
+                    bgColor: 'bg-pink-100',
+                    textColor: 'text-pink-800',
+                    description: 'Completed all questions!'
+                };
+                
+                // Category expert badges
+                const categories = [...new Set(currentQuestions.map(q => q.category))];
+                const categoryBadges = categories.map(category => {
+                    const categoryQuestions = currentQuestions.filter(q => q.category === category);
+                    const categoryAnswers = userAnswers.filter((answer, index) => 
+                        currentQuestions[index].category === category && answer !== null
+                    );
+                    const categoryCorrect = categoryAnswers.filter((answer, index) => 
+                        answer === currentQuestions.find(q => q.category === category && userAnswers.indexOf(answer) === index).answer
+                    ).length;
+                    
+                    if (categoryCorrect === categoryQuestions.length) {
+                        return {
+                            title: `${category.charAt(0).toUpperCase() + category.slice(1)} Expert`,
+                            icon: 'fa-crown',
+                            bgColor: 'bg-red-100',
+                            textColor: 'text-red-800',
+                            description: `Perfect score in ${category} questions!`
+                        };
+                    }
+                    return null;
+                }).filter(badge => badge !== null);
+                
+                // All badges to award
+                const badgesToAward = [speedBadge];
+                if (accuracyBadge) badgesToAward.push(accuracyBadge);
+                badgesToAward.push(persistenceBadge);
+                badgesToAward.push(...categoryBadges);
+                
+                // Display badges
+                badgesToAward.forEach(badge => {
+                    const badgeElement = document.createElement('div');
+                    badgeElement.className = `badge ${badge.bgColor} ${badge.textColor} flex flex-col items-center justify-center p-4`;
+                    badgeElement.innerHTML = `
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center mb-2 ${badge.textColor}">
+                            <i class="fas ${badge.icon} text-xl"></i>
+                        </div>
+                        <h5 class="font-bold">${badge.title}</h5>
+                        <p class="text-xs mt-1">${badge.description}</p>
+                    `;
+                    badgesContainer.appendChild(badgeElement);
+                });
+            }
+            
+            // Create confetti effect
+            function createConfetti() {
+                const colors = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6'];
+                
+                for (let i = 0; i < 150; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = Math.random() * 10 + 5 + 'px';
+                    confetti.style.height = Math.random() * 10 + 5 + 'px';
+                    confetti.style.animationDelay = Math.random() * 5 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    // Remove confetti after animation
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 6000);
+                }
+            }
+            
+            // Review quiz button
+            reviewQuizButton.addEventListener('click', () => {
+                reviewSection.classList.toggle('hidden');
+                
+                if (!reviewSection.classList.contains('hidden')) {
+                    generateReview();
+                }
+            });
+            
+            // Generate review content
+            function generateReview() {
+                reviewQuestions.innerHTML = '';
+                
+                currentQuestions.forEach((question, index) => {
+                    const userAnswer = userAnswers[index];
+                    const isCorrect = userAnswer === question.answer;
+                    const reviewItem = document.createElement('div');
+                    reviewItem.className = `review-item p-4 rounded-lg mb-4 ${isCorrect ? 'bg-green-50 correct' : 'bg-red-50 incorrect'}`;
+                    
+                    reviewItem.innerHTML = `
+                        <h5 class="font-bold text-gray-800 mb-2">Question ${index + 1}: ${question.question}</h5>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-3">
+                            ${question.options.map((option, optIndex) => {
+                                let optionClass = 'p-2 rounded';
+                                if (optIndex === question.answer) {
+                                    optionClass += ' bg-green-100 text-green-800';
+                                } else if (optIndex === userAnswer && optIndex !== question.answer) {
+                                    optionClass += ' bg-red-100 text-red-800';
+                                } else {
+                                    optionClass += ' bg-gray-100';
+                                }
+                                return `<div class="${optionClass}">${String.fromCharCode(65 + optIndex)}. ${option}</div>`;
+                            }).join('')}
+                        </div>
+                        <p class="text-sm text-gray-600"><span class="font-bold">Explanation:</span> ${question.explanation}</p>
+                        <div class="mt-2 text-sm ${isCorrect ? 'text-green-600' : 'text-red-600'}">
+                            <i class="fas ${isCorrect ? 'fa-check-circle' : 'fa-times-circle'} mr-1"></i>
+                            Your answer was ${isCorrect ? 'correct' : 'incorrect'}
+                        </div>
+                    `;
+                    
+                    reviewQuestions.appendChild(reviewItem);
+                });
+            }
+            
+            // New quiz button
+            newQuizButton.addEventListener('click', () => {
+                resultsScreen.classList.add('hidden');
+                quizSelection.classList.remove('hidden');
+                selectedCategory = '';
+                categoryPills.forEach(p => p.classList.remove('ring-2', 'ring-blue-500'));
+                reviewSection.classList.add('hidden');
+            });
+            
+            // Share results button
+            shareResultsButton.addEventListener('click', () => {
+                const score = document.getElementById('final-score').textContent;
+                
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'NITDA/NCAIR Neural Networks Quiz',
+                        text: `I scored ${score}% on the NITDA/NCAIR Neural Networks Mastery Quiz! Test your knowledge too!`,
+                        url: window.location.href
+                    })
+                    .catch(error => {
+                        alert(`I scored ${score}% on the NITDA/NCAIR Neural Networks Mastery Quiz! Test your knowledge too!`);
+                    });
+                } else {
+                    alert(`I scored ${score}% on the NITDA/NCAIR Neural Networks Mastery Quiz! Test your knowledge too!`);
+                }
+            });
+            
+            // Utility function to shuffle array
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            }
+            
+            // Initialize the first category as selected
+            categoryPills[0].classList.add('ring-2', 'ring-blue-500');
+            selectedCategory = categoryPills[0].getAttribute('data-category');
+        });
+    </script>
+ <style>
+    /* === Floating Refresh Button Styles === */
+    .bottom-refresh-btn {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 65px;
+        height: 65px;
+        background: linear-gradient(135deg, #6366f1, #4f46e5);
+        border: none;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 26px;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(79, 70, 229, 0.5);
+        transition: all 0.3s ease;
+        backdrop-filter: blur(6px);
+    }
+
+    .bottom-refresh-btn:hover {
+        background: linear-gradient(135deg, #4f46e5, #4338ca);
+        transform: translateY(-6px) scale(1.08);
+        box-shadow: 0 10px 25px rgba(79, 70, 229, 0.6);
+    }
+
+    .bottom-refresh-btn:active {
+        transform: scale(0.95);
+    }
+
+    /* Pulse Animation */
+    .bottom-refresh-btn.pulse {
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.6);
+        }
+        70% {
+            box-shadow: 0 0 0 18px rgba(99, 102, 241, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+        }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .bottom-refresh-btn {
+            width: 55px;
+            height: 55px;
+            font-size: 22px;
+            bottom: 20px;
+            right: 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .bottom-refresh-btn {
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            bottom: 15px;
+            right: 15px;
+        }
+    }
+</style>
+
+<!-- Floating Refresh Button -->
+<a href="./Quize.html" class="bottom-refresh-btn pulse">
+    <i class="fas fa-redo"></i>
+</a>
+
+
+</body>
+</html>

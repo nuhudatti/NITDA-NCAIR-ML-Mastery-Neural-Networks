@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Neural Networks Mastery | NITDA/NCAIR</title>
+    <!-- Primary Meta Tags -->
+<title>NITDA/NCAIR ML Mastery –  Neural Networks</title>
+<meta name="title" content="NITDA/NCAIR Ml Mastery –  Neural Networks">
+<meta name="description" content="Learn Neural Networks step by step: Introduction, how they work, activation functions, training process, Python implementation, CNNs, RNNs, advanced architectures, real-world applications, and final project.">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nuhudatti.github.io/NITDA-NCAIR-ML-Mastery-Neural-Networks/">
+<meta property="og:title" content="NITDA/NCAIR ML Mastery –  Neural Networks">
+<meta property="og:description" content="Master Neural Networks with NITDA/NCAIR AI learning trail. Includes CNNs, RNNs, activation functions, Python implementation, real-world projects, and more.">
+<meta property="og:image" content="./Nueral.png">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://nuhudatti.github.io/NITDA-NCAIR-ML-Mastery-Neural-Networks/">
+<meta property="twitter:title" content="NITDA/NCAIR AI Mastery – Module 1: Neural Networks">
+<meta property="twitter:description" content="Step into AI mastery with Module 1: Neural Networks. Learn core concepts, Python implementation, CNNs, RNNs, and real-world projects.">
+<meta property="twitter:image" content="./Nueral.png">
+
+<!-- Additional SEO -->
+<meta name="keywords" content="Neural Networks, Artificial Intelligence, Deep Learning, CNN, RNN, Python AI, NITDA, NCAIR, AI Mastery, Machine Learning Course, Neural Network Tutorial">
+<meta name="author" content="NITDA/NCAIR AI Mastery Team">
+<meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<link rel="canonical" href="https://yourdomain.com/module1-neural-networks">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ncair: {
+                            primary: '#0C4DA2',
+                            secondary: '#FF6B00',
+                            accent: '#00A651',
+                            dark: '#1D2939',
+                            light: '#F2F4F7'
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+            min-height: 100vh;
+        }
+        
+        .header-glow {
+            box-shadow: 0 4px 20px rgba(12, 77, 162, 0.15);
+        }
+        
+        .concept-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid #0C4DA2;
+        }
+        
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .learning-path {
+            display: none;
+        }
+        
+        .learning-path.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+        }
+        
+        .code-block {
+            background: #1E1E1E;
+            color: #D4D4D4;
+            border-radius: 6px;
+            padding: 16px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            overflow-x: auto;
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        .code-header {
+            background: #2D2D30;
+            padding: 8px 16px;
+            border-top-left-radius: 6px;
+            border-top-right-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #CCC;
+            font-size: 14px;
+        }
+        
+        .code-keyword {
+            color: #569CD6;
+        }
+        
+        .code-function {
+            color: #DCDCAA;
+        }
+        
+        .code-string {
+            color: #CE9178;
+        }
+        
+        .code-comment {
+            color: #6A9955;
+        }
+        
+        .code-number {
+            color: #B5CEA8;
+        }
+        
+        .code-operator {
+            color: #D4D4D4;
+        }
+        
+        .explanation {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: #F8F9FA;
+            border-radius: 0 0 8px 8px;
+            margin-top: -10px;
+        }
+        
+        .explanation.open {
+            max-height: 500px;
+        }
+        
+        .neural-network-diagram {
+            width: 100%;
+            height: 350px;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .interactive-demo {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #D1D5DB;
+            outline: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #0C4DA2;
+            cursor: pointer;
+        }
+        
+        .ai-brain {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+        }
+        
+        .ai-brain::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(12, 77, 162, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.6; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(0.95); opacity: 0.6; }
+        }
+        
+        .hand-calculation {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #00A651;
+        }
+        
+        .exercise-box {
+            background: #e6f7ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #0C4DA2;
+        }
+        
+        .cheat-sheet {
+            background: #fff4e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #FF6B00;
+        }
+        
+        .neuron {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #e0f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: 2px solid #0C4DA2;
+        }
+        
+        .connection {
+            position: absolute;
+            background: #0C4DA2;
+            transform-origin: 0 0;
+        }
+        
+        .layer-label {
+            position: absolute;
+            font-weight: bold;
+            color: #0C4DA2;
+        }
+        
+        .activation-vis {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .activation-function {
+            width: 200px;
+            height: 150px;
+            margin: 10px;
+            position: relative;
+        }
+        
+        .gradient-vis {
+            width: 100%;
+            height: 300px;
+            background: white;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .training-vis {
+            width: 100%;
+            height: 400px;
+            background: white;
+            border-radius: 8px;
+            margin: 20px 0;
+            padding: 20px;
+        }
+        
+        .cnn-filter {
+            width: 100px;
+            height: 100px;
+            margin: 10px;
+            display: inline-block;
+            background: #f0f7ff;
+            border-radius: 4px;
+            border: 1px solid #0C4DA2;
+            text-align: center;
+            line-height: 100px;
+        }
+        
+        .rnn-cell {
+            width: 200px;
+            height: 100px;
+            margin: 10px auto;
+            background: #f0f7ff;
+            border-radius: 8px;
+            border: 2px solid #0C4DA2;
+            text-align: center;
+            line-height: 100px;
+            position: relative;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .certificate {
+            background: linear-gradient(135deg, #0C4DA2 0%, #00A651 100%);
+            border-radius: 8px;
+            padding: 40px;
+            margin: 20px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .certificate::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2;
+        }
+    </style>
+</head>
+<body class="bg-ncair-light min-h-screen">
+    <!-- Header -->
+    <header class="bg-ncair-primary text-white py-4 px-6 sticky top-0 z-50 header-glow">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center mb-4 md:mb-0">
+                <div class="bg-white rounded-lg p-2 mr-3">
+                    <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="#FF6B00"/>
+                        <path d="M10 10H30V30H10V10Z" fill="white"/>
+                        <path d="M15 15H25V25H15V15Z" fill="#0C4DA2"/>
+                    </svg>
+                </div>
+                <h1 class="text-xl font-bold">NITDA/NCAIR ML Mastery Portal</h1>
+            </div>
+            <!-- <nav>
+                <ul class="flex space-x-4 md:space-x-6">
+                    <li><a href="#" class="hover:text-ncair-secondary transition"><i class="fas fa-home mr-1"></i> Home</a></li>
+                    <li><a href="#" class="hover:text-ncair-secondary transition"><i class="fas fa-book mr-1"></i> Courses</a></li>
+                    <li><a href="#" class="hover:text-ncair-secondary transition"><i class="fas fa-graduation-cap mr-1"></i> Learning Path</a></li>
+                    <li><a href="#" class="hover:text-ncair-secondary transition"><i class="fas fa-download mr-1"></i> Resources</a></li>
+                </ul>
+            </nav> -->
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-12 bg-gradient-to-r from-ncair-primary to-ncair-accent text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-4">Master Neural Networks: Brain-Inspired AI</h2>
+            <p class="text-xl max-w-3xl mx-auto mb-8">A comprehensive curriculum designed by NITDA/NCAIR to build Nigeria's AI capabilities</p>
+            
+            <!-- AI Brain Visualization -->
+            <div class="ai-brain mb-8">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDMwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTUwIiByPSIxNDAiIGZpbGw9IiMwQzREQTIiIGZpbGwtb3BhY2l0eT0iMC4xIi8+CiAgPHBhdGggZD0iTTEwMCAxMDBIMjAwVjIwMEgxMDBWMTAwWiIgZmlsbD0id2hpdGUiIGZpbGwtb3BhY2l0eT0iMC4yIi8+CiAgPHBhdGggZD0iTTEyMCAxMjBIMTgwVjE4MEgxMjBWMTIwWiIgZmlsbD0iI0ZGNkIwMCIgZmlsbC1vcGFjaXR5PSIwLjUiLz4KICA8Y2lyY2xlIGN4PSIxNTAiIGN5PSI4MCIgcj0iMTUiIGZpbGw9IndoaXRlIiBmaWxsLW9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjEyMCIgcj0iMTUiIGZpbGw9IndoaXRlIiBmaWxsLW9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjIwMCIgY3k9IjEyMCIgcj0iMTUiIGZpbGw9IndoaXRlIiBmaWxsLW9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjE2MCIgcj0iMTUiIGZpbGw9IndoaXRlIiBmaWxsLW9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjE2MCIgcj0iMTUiIGZpbGw9IndoaXRlIiBmaWxsLW9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjIwMCIgY3k9IjE2MCIgcj0iMTUiIGZpbGw9IndoaXRlIiBmaWxsLW9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjIyMCIgcj0iMTUiIGZpbGw9IndoaXRlIiBmaWxsLW9wYWNpdHk9IjAuNiIvPgogIDxwYXRoIGQ9Ik0xMjAgODBDMTQwIDYwIDE2MCA2MCAxODAgODAiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPgogIDxwYXRoIGQ9Ik04MCAxMjBDNjAgMTQwIDYwIDE2MCA4MCAxODAiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPgogIDxwYXRoIGQ9Ik0yMjAgMTIwQzI0MCAxNDAgMjQwIDE2MCAyMjAgMTgwIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz4KPC9zdmc+" alt="AI Brain" class="w-full h-full">
+            </div>
+            
+            <p class="text-lg max-w-3xl mx-auto mb-10">Learn neural networks through intuitive explanations, practical examples, and interactive implementations</p>
+            <button id="startLearning" class="bg-ncair-secondary hover:bg-orange-600 px-8 py-3 rounded-full font-bold text-lg transition shadow-lg">
+                <i class="fas fa-graduation-cap mr-2"></i> Start Learning Journey
+            </button>
+        </div>
+    </section>
+
+    <!-- Learning Path Section -->
+    <section class="py-16 bg-gradient-to-b from-white to-ncair-light">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-ncair-dark mb-4">Complete Neural Network Mastery</h2>
+            <p class="text-center text-ncair-dark max-w-3xl mx-auto mb-12">Master neural networks through our structured, comprehensive curriculum with practical examples and implementations</p>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- Progress Bar -->
+                <div class="bg-gray-200 rounded-full h-4 mb-12">
+                    <div class="progress-bar bg-ncair-secondary h-4 rounded-full w-0"></div>
+                </div>
+                
+                <!-- Learning Steps -->
+                <div class="space-y-12 overflow-x-auto">
+                    <!-- Step 1: Introduction -->
+                    <div class="learning-path active">
+                        <div class="flex items-start">
+                            <div class="bg-ncair-primary text-white rounded-full w-10 h-10 flex items-center justify-center font-bold mr-4 flex-shrink-0">1</div>
+                            <div class="w-full">
+                                <h3 class="text-xl font-bold text-ncair-primary mb-2">Introduction to Neural Networks</h3>
+                                
+                                <div class="concept-card bg-white p-6 rounded-lg shadow-md mb-4">
+                                    <h4 class="font-bold text-ncair-dark mb-2">📌 What is a Neural Network?</h4>
+                                    <p class="text-ncair-dark mb-4">A <strong>Neural Network</strong> is a computing system inspired by the biological neural networks in animal brains. It consists of interconnected nodes (neurons) that process information through weighted connections.</p>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🧠 Real-World Analogy</h4>
+                                    <p class="text-ncair-dark mb-4">Think of a neural network like a team of specialists working together to solve a problem. Each person (neuron) has a specific skill, and they communicate with each other to reach a collective decision.</p>
+                                    
+                                    <div class="neural-network-diagram flex justify-center items-center mb-4 overflow-x-auto">
+                                        <div id="simple-neural-network" class="w-full h-full">
+
+
+                                            <!-- Simple neural network visualization will be drawn here -->
+                                        
+                                        </div>
+                                    </div>
+
+
+                                    
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🎯 Key Terminology</h4>
+                                    <ul class="list-disc pl-5 text-ncair-dark">
+                                        <li><strong>Neuron</strong>: Basic computing unit that receives inputs and produces output</li>
+                                        <li><strong>Layer</strong>: Collection of neurons operating together</li>
+                                        <li><strong>Input Layer</strong>: Receives the initial data</li>
+                                        <li><strong>Hidden Layer</strong>: Intermediate layers where computation happens</li>
+                                        <li><strong>Output Layer</strong>: Produces the final prediction</li>
+                                        <li><strong>Weights</strong>: Parameters that determine the strength of connections</li>
+                                        <li><strong>Bias</strong>: Additional parameter that allows adjusting the output</li>
+                                        <li><strong>Activation Function</strong>: Determines the output of a neuron</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="flex justify-between">
+                                    <div></div> <!-- Empty div for spacing -->
+                                    <button class="next-step bg-ncair-secondary hover:bg-orange-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        Next: How Neural Networks Work <i class="fas fa-arrow-right ml-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: How They Work -->
+                    <div class="learning-path">
+                        <div class="flex items-start">
+                            <div class="bg-ncair-primary text-white rounded-full w-10 h-10 flex items-center justify-center font-bold mr-4 flex-shrink-0">2</div>
+                            <div class="w-full">
+                                <h3 class="text-xl font-bold text-ncair-primary mb-2">How Neural Networks Work</h3>
+                                
+                                <div class="concept-card bg-white p-6 rounded-lg shadow-md mb-4">
+                                    <h4 class="font-bold text-ncair-dark mb-2">⚙️ The Neuron: Basic Building Block</h4>
+                                    <p class="text-ncair-dark mb-4">Each neuron receives inputs, multiplies them by weights, sums them up, adds a bias, and passes the result through an activation function:</p>
+                                    
+                                    <div class="bg-ncair-light p-4 rounded-lg mb-4">
+                                        <p class="text-ncair-dark font-mono text-center text-lg font-bold">
+                                            Output = Activation(Σ(Input × Weight) + Bias)
+                                        </p>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🧮 Step-by-Step Calculation</h4>
+                                    <p class="text-ncair-dark mb-4">Let's walk through a simple example with two inputs:</p>
+                                    
+                                    <div class="hand-calculation">
+                                        <h5 class="font-bold text-ncair-primary mb-2">Example Calculation</h5>
+                                        <p class="text-ncair-dark mb-2">Inputs: x₁ = 0.5, x₂ = 0.8</p>
+                                        <p class="text-ncair-dark mb-2">Weights: w₁ = 0.6, w₂ = 0.4</p>
+                                        <p class="text-ncair-dark mb-2">Bias: b = 0.2</p>
+                                        <p class="text-ncair-dark mb-2 font-mono">Sum = (0.5 × 0.6) + (0.8 × 0.4) + 0.2 = 0.3 + 0.32 + 0.2 = 0.82</p>
+                                        <p class="text-ncair-dark mb-2">Using ReLU activation: max(0, 0.82) = 0.82</p>
+                                        <p class="text-ncair-dark">Final output: 0.82</p>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🔄 Forward Propagation</h4>
+                                    <p class="text-ncair-dark mb-4">Information flows forward through the network from input to output:</p>
+                                    
+                                    <ol class="list-decimal pl-5 text-ncair-dark mb-4">
+                                        <li>Input data is fed to the input layer</li>
+                                        <li>Each neuron in hidden layers calculates its output</li>
+                                        <li>The output layer produces the final prediction</li>
+                                        <li>The prediction is compared to the actual value to calculate error</li>
+                                    </ol>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">📈 Backpropagation</h4>
+                                    <p class="text-ncair-dark mb-4">The network learns by adjusting weights to minimize error:</p>
+                                    
+                                    <ol class="list-decimal pl-5 text-ncair-dark">
+                                        <li>Calculate the error (difference between prediction and actual value)</li>
+                                        <li>Propagate the error backward through the network</li>
+                                        <li>Adjust weights using gradient descent to reduce error</li>
+                                        <li>Repeat until the model converges</li>
+                                    </ol>
+                                    
+                                    <div class="exercise-box">
+                                        <h5 class="font-bold text-ncair-primary mb-2">🧠 Try It Yourself: Calculate Neuron Output</h5>
+                                        <p class="text-ncair-dark mb-2">Given inputs x₁ = 0.3, x₂ = 0.7, weights w₁ = 0.5, w₂ = 0.9, and bias b = 0.1, calculate the neuron output using ReLU activation.</p>
+                                        <details class="mt-2">
+                                            <summary class="cursor-pointer text-ncair-primary font-medium">Show Answer</summary>
+                                            <p class="text-ncair-dark mt-2 font-mono">Sum = (0.3 × 0.5) + (0.7 × 0.9) + 0.1 = 0.15 + 0.63 + 0.1 = 0.88</p>
+                                            <p class="text-ncair-dark font-mono">ReLU(0.88) = 0.88</p>
+                                        </details>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-between">
+                                    <button class="prev-step bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        <i class="fas fa-arrow-left mr-2"></i> Previous
+                                    </button>
+                                    <button class="next-step bg-ncair-secondary hover:bg-orange-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        Next: Activation Functions <i class="fas fa-arrow-right ml-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Activation Functions -->
+                    <div class="learning-path">
+                        <div class="flex items-start">
+                            <div class="bg-ncair-primary text-white rounded-full w-10 h-10 flex items-center justify-center font-bold mr-4 flex-shrink-0">3</div>
+                            <div class="w-full">
+                                <h3 class="text-xl font-bold text-ncair-primary mb-2">Activation Functions</h3>
+                                
+                                <div class="concept-card bg-white p-6 rounded-lg shadow-md mb-4">
+                                    <h4 class="font-bold text-ncair-dark mb-2">🔥 What are Activation Functions?</h4>
+                                    <p class="text-ncair-dark mb-4">Activation functions determine the output of a neural network node. They introduce non-linearity into the network, allowing it to learn complex patterns.</p>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🎯 Common Activation Functions</h4>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Sigmoid</h5>
+                                            <p class="text-sm text-ncair-dark">Outputs between 0 and 1</p>
+                                            <p class="text-xs mt-2 font-mono bg-ncair-primary/10 p-2 rounded">f(x) = 1 / (1 + e⁻ˣ)</p>
+                                            <p class="text-xs mt-2 text-ncair-dark">Good for probability outputs</p>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Tanh</h5>
+                                            <p class="text-sm text-ncair-dark">Outputs between -1 and 1</p>
+                                            <p class="text-xs mt-2 font-mono bg-ncair-primary/10 p-2 rounded">f(x) = (eˣ - e⁻ˣ) / (eˣ + e⁻ˣ)</p>
+                                            <p class="text-xs mt-2 text-ncair-dark">Zero-centered output</p>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">ReLU</h5>
+                                            <p class="text-sm text-ncair-dark">Returns x if x > 0, else 0</p>
+                                            <p class="text-xs mt-2 font-mono bg-ncair-primary/10 p-2 rounded">f(x) = max(0, x)</p>
+                                            <p class="text-xs mt-2 text-ncair-dark">Most popular, avoids vanishing gradient</p>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Softmax</h5>
+                                            <p class="text-sm text-ncair-dark">Converts outputs to probabilities</p>
+                                            <p class="text-xs mt-2 font-mono bg-ncair-primary/10 p-2 rounded">f(xᵢ) = eˣⁱ / Σⱼeˣʲ</p>
+                                            <p class="text-xs mt-2 text-ncair-dark">Good for multi-class classification</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">📊 Visualization of Activation Functions</h4>
+                                    <div class="activation-vis mb-4">
+                                        <div class="activation-function">
+                                            <canvas id="relu-chart" width="200" height="150"></canvas>
+                                        </div>
+                                        <div class="activation-function">
+                                            <canvas id="sigmoid-chart" width="200" height="150"></canvas>
+                                        </div>
+                                        <div class="activation-function">
+                                            <canvas id="tanh-chart" width="200" height="150"></canvas>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">✅ Choosing the Right Activation Function</h4>
+                                    <div class="cheat-sheet">
+                                        <h5 class="font-bold text-ncair-primary mb-2">📋 Activation Function Guide</h5>
+                                        <div class="overflow-x-auto">
+                                            <table class="min-w-full bg-white">
+                                                <thead>
+                                                    <tr class="bg-ncair-primary text-white">
+                                                        <th class="py-2 px-4 border">Function</th>
+                                                        <th class="py-2 px-4 border">Best For</th>
+                                                        <th class="py-2 px-4 border">Pros</th>
+                                                        <th class="py-2 px-4 border">Cons</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="py-2 px-4 border">ReLU</td>
+                                                        <td class="py-2 px-4 border">Hidden layers</td>
+                                                        <td class="py-2 px-4 border">Computationally efficient, avoids vanishing gradient</td>
+                                                        <td class="py-2 px-4 border">Dying ReLU problem (neurons can get stuck)</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="py-2 px-4 border">Sigmoid</td>
+                                                        <td class="py-2 px-4 border">Output layer (binary classification)</td>
+                                                        <td class="py-2 px-4 border">Outputs between 0-1, good for probabilities</td>
+                                                        <td class="py-2 px-4 border">Vanishing gradient, not zero-centered</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="py-2 px-4 border">Tanh</td>
+                                                        <td class="py-2 px-4 border">Hidden layers</td>
+                                                        <td class="py-2 px-4 border">Zero-centered, stronger gradient than sigmoid</td>
+                                                        <td class="py-2 px-4 border">Vanishing gradient problem</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="py-2 px-4 border">Softmax</td>
+                                                        <td class="py-2 px-4 border">Output layer (multi-class)</td>
+                                                        <td class="py-2 px-4 border">Outputs probabilities that sum to 1</td>
+                                                        <td class="py-2 px-4 border">Only for output layer</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="exercise-box">
+                                        <h5 class="font-bold text-ncair-primary mb-2">🧠 Test Your Understanding</h5>
+                                        <p class="text-ncair-dark mb-2">Which activation function would you use for the output layer of a multi-class classification problem?</p>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="false">ReLU</button>
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="false">Sigmoid</button>
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="true">Softmax</button>
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="false">Tanh</button>
+                                        </div>
+                                        <div id="feedback" class="hidden mt-2 p-2 rounded bg-green-100 text-green-800">
+                                            <i class="fas fa-check-circle mr-1"></i> Correct! Softmax is used for multi-class classification as it outputs probabilities that sum to 1.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-between">
+                                    <button class="prev-step bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        <i class="fas fa-arrow-left mr-2"></i> Previous
+                                    </button>
+                                    <button class="next-step bg-ncair-secondary hover:bg-orange-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        Next: Training Process <i class="fas fa-arrow-right ml-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Training Process -->
+                    <div class="learning-path">
+                        <div class="flex items-start">
+                            <div class="bg-ncair-primary text-white rounded-full w-10 h-10 flex items-center justify-center font-bold mr-4 flex-shrink-0">4</div>
+                            <div class="w-full">
+                                <h3 class="text-xl font-bold text-ncair-primary mb-2">Training Process</h3>
+                                
+                                <div class="concept-card bg-white p-6 rounded-lg shadow-md mb-4">
+                                    <h4 class="font-bold text-ncair-dark mb-2">🎯 The Training Process Overview</h4>
+                                    <p class="text-ncair-dark mb-4">Training a neural network involves finding the optimal weights and biases that minimize the difference between predictions and actual values. This process consists of three main components:</p>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                                        <div class="bg-ncair-light p-4 rounded-lg text-center">
+                                            <div class="w-12 h-12 bg-ncair-primary rounded-full flex items-center justify-center text-white mx-auto mb-2">
+                                                <i class="fas fa-bullseye"></i>
+                                            </div>
+                                            <h5 class="font-bold text-ncair-primary">Loss Function</h5>
+                                            <p class="text-sm">Measures how wrong the predictions are</p>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg text-center">
+                                            <div class="w-12 h-12 bg-ncair-primary rounded-full flex items-center justify-center text-white mx-auto mb-2">
+                                                <i class="fas fa-calculator"></i>
+                                            </div>
+                                            <h5 class="font-bold text-ncair-primary">Optimizer</h5>
+                                            <p class="text-sm">Algorithm to minimize the loss function</p>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg text-center">
+                                            <div class="w-12 h-12 bg-ncair-primary rounded-full flex items-center justify-center text-white mx-auto mb-2">
+                                                <i class="fas fa-chart-line"></i>
+                                            </div>
+                                            <h5 class="font-bold text-ncair-primary">Backpropagation</h5>
+                                            <p class="text-sm">Method to calculate gradient updates</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">📉 Loss Functions</h4>
+                                    <p class="text-ncair-dark mb-4">Loss functions quantify how well the model is performing. Common loss functions include:</p>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Mean Squared Error (MSE)</h5>
+                                            <p class="text-sm text-ncair-dark mb-2">Used for regression problems</p>
+                                            <p class="text-xs font-mono bg-ncair-primary/10 p-2 rounded">MSE = (1/n) * Σ(y_true - y_pred)²</p>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Cross-Entropy Loss</h5>
+                                            <p class="text-sm text-ncair-dark mb-2">Used for classification problems</p>
+                                            <p class="text-xs font-mono bg-ncair-primary/10 p-2 rounded">CE = -Σ y_true * log(y_pred)</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">⚙️ Optimizers</h4>
+                                    <p class="text-ncair-dark mb-4">Optimizers adjust the weights to minimize the loss function. The most common is Gradient Descent:</p>
+                                    
+                                    <div class="gradient-vis mb-6">
+                                        <canvas id="gradient-descent-chart"></canvas>
+                                    </div>
+                                    
+                                    <div class="hand-calculation">
+                                        <h5 class="font-bold text-ncair-primary mb-2">Gradient Descent Update Rule</h5>
+                                        <p class="text-ncair-dark font-mono text-center mb-2">w = w - learning_rate * ∂L/∂w</p>
+                                        <p class="text-ncair-dark">Where w is the weight, learning_rate controls the step size, and ∂L/∂w is the gradient of the loss with respect to the weight.</p>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🔄 Backpropagation</h4>
+                                    <p class="text-ncair-dark mb-4">Backpropagation is the algorithm used to calculate gradients efficiently through the chain rule:</p>
+                                    
+                                    <ol class="list-decimal pl-5 text-ncair-dark mb-6">
+                                        <li>Forward pass: Compute predictions and loss</li>
+                                        <li>Backward pass: Calculate gradients for each parameter</li>
+                                        <li>Update parameters using the optimizer</li>
+                                        <li>Repeat until convergence</li>
+                                    </ol>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">📊 Interactive Training Demo</h4>
+                                    <p class="text-ncair-dark mb-4">Adjust the parameters below to see how they affect the training process:</p>
+                                    
+                                    <div class="interactive-demo mb-6">
+                                        <div class="mb-4">
+                                            <label class="block text-ncair-dark mb-2">Learning Rate: <span id="learning-rate-value">0.01</span></label>
+                                            <input type="range" min="0.001" max="0.1" step="0.001" value="0.01" class="slider" id="learning-rate-slider">
+                                        </div>
+                                        <div class="mb-4">
+                                            <label class="block text-ncair-dark mb-2">Batch Size: <span id="batch-size-value">32</span></label>
+                                            <input type="range" min="8" max="128" step="8" value="32" class="slider" id="batch-size-slider">
+                                        </div>
+                                        <div class="mb-4">
+                                            <label class="block text-ncair-dark mb-2">Epochs: <span id="epochs-value">50</span></label>
+                                            <input type="range" min="10" max="200" step="10" value="50" class="slider" id="epochs-slider">
+                                        </div>
+                                        <button id="start-training" class="bg-ncair-secondary hover:bg-orange-600 text-white px-6 py-2 rounded font-medium transition">
+                                            Start Training Simulation
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="training-vis">
+                                        <canvas id="training-chart"></canvas>
+                                    </div>
+                                    
+                                    <div class="exercise-box">
+                                        <h5 class="font-bold text-ncair-primary mb-2">🧠 Test Your Understanding</h5>
+                                        <p class="text-ncair-dark mb-2">What happens if the learning rate is set too high?</p>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="false">Training becomes faster without issues</button>
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="true">The model may overshoot the optimal solution</button>
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="false">The model will converge more reliably</button>
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="false">Gradients become more accurate</button>
+                                        </div>
+                                        <div id="training-feedback" class="hidden mt-2 p-2 rounded bg-green-100 text-green-800">
+                                            <i class="fas fa-check-circle mr-1"></i> Correct! A too-high learning rate can cause the model to overshoot the optimal solution and fail to converge.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-between">
+                                    <button class="prev-step bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        <i class="fas fa-arrow-left mr-2"></i> Previous
+                                    </button>
+                                    <button class="next-step bg-ncair-secondary hover:bg-orange-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        Next: Python Implementation <i class="fas fa-arrow-right ml-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 5: Python Implementation -->
+                    <div class="learning-path">
+                        <div class="flex items-start">
+                            <div class="bg-ncair-primary text-white rounded-full w-10 h-10 flex items-center justify-center font-bold mr-4 flex-shrink-0">5</div>
+                            <div class="w-full">
+                                <h3 class="text-xl font-bold text-ncair-primary mb-2">Python Implementation</h3>
+                                
+                                <div class="concept-card bg-white p-6 rounded-lg shadow-md mb-4">
+                                    <h4 class="font-bold text-ncair-dark mb-2">🐍 Building a Neural Network from Scratch</h4>
+                                    <p class="text-ncair-dark mb-4">Let's implement a simple neural network in Python using only NumPy to understand the underlying mechanics:</p>
+                                    
+                                    <div class="code-block mb-4">
+                                        <div class="code-header">
+                                            <span>neural_network.py</span>
+                                            <button onclick="toggleExplanation('python-explanation')" class="bg-ncair-primary text-white px-2 py-1 rounded text-xs">
+                                                Explain Code <i class="fas fa-chevron-down ml-1"></i>
+                                            </button>
+                                        </div>
+                                        <pre><code><span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np
+
+<span class="code-keyword">class</span> <span class="code-function">NeuralNetwork</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(<span class="code-keyword">self</span>, input_size, hidden_size, output_size):
+        <span class="code-comment"># Initialize weights with random values</span>
+        <span class="code-keyword">self</span>.W1 = np.random.randn(input_size, hidden_size) * 0.01
+        <span class="code-keyword">self</span>.b1 = np.zeros((1, hidden_size))
+        <span class="code-keyword">self</span>.W2 = np.random.randn(hidden_size, output_size) * 0.01
+        <span class="code-keyword">self</span>.b2 = np.zeros((1, output_size))
+    
+    <span class="code-keyword">def</span> <span class="code-function">sigmoid</span>(<span class="code-keyword">self</span>, x):
+        <span class="code-keyword">return</span> 1 / (1 + np.exp(-x))
+    
+    <span class="code-keyword">def</span> <span class="code-function">sigmoid_derivative</span>(<span class="code-keyword">self</span>, x):
+        <span class="code-keyword">return</span> x * (1 - x)
+    
+    <span class="code-keyword">def</span> <span class="code-function">forward</span>(<span class="code-keyword">self</span>, X):
+        <span class="code-comment"># Forward propagation</span>
+        <span class="code-keyword">self</span>.z1 = np.dot(X, <span class="code-keyword">self</span>.W1) + <span class="code-keyword">self</span>.b1
+        <span class="code-keyword">self</span>.a1 = np.tanh(<span class="code-keyword">self</span>.z1)  <span class="code-comment"># Hidden layer activation</span>
+        <span class="code-keyword">self</span>.z2 = np.dot(<span class="code-keyword">self</span>.a1, <span class="code-keyword">self</span>.W2) + <span class="code-keyword">self</span>.b2
+        <span class="code-keyword">self</span>.a2 = <span class="code-keyword">self</span>.sigmoid(<span class="code-keyword">self</span>.z2)  <span class="code-comment"># Output layer activation</span>
+        <span class="code-keyword">return</span> <span class="code-keyword">self</span>.a2
+    
+    <span class="code-keyword">def</span> <span class="code-function">backward</span>(<span class="code-keyword">self</span>, X, y, output, learning_rate=0.1):
+        <span class="code-comment"># Backpropagation</span>
+        m = X.shape[0]  <span class="code-comment"># Number of samples</span>
+        
+        <span class="code-comment"># Calculate gradients</span>
+        <span class="code-keyword">self</span>.dz2 = output - y
+        <span class="code-keyword">self</span>.dW2 = (1/m) * np.dot(<span class="code-keyword">self</span>.a1.T, <span class="code-keyword">self</span>.dz2)
+        <span class="code-keyword">self</span>.db2 = (1/m) * np.sum(<span class="code-keyword">self</span>.dz2, axis=0, keepdims=True)
+        
+        <span class="code-keyword">self</span>.dz1 = np.dot(<span class="code-keyword">self</span>.dz2, <span class="code-keyword">self</span>.W2.T) * (1 - np.power(<span class="code-keyword">self</span>.a1, 2))
+        <span class="code-keyword">self</span>.dW1 = (1/m) * np.dot(X.T, <span class="code-keyword">self</span>.dz1)
+        <span class="code-keyword">self</span>.db1 = (1/m) * np.sum(<span class="code-keyword">self</span>.dz1, axis=0, keepdims=True)
+        
+        <span class="code-comment"># Update weights and biases</span>
+        <span class="code-keyword">self</span>.W2 -= learning_rate * <span class="code-keyword">self</span>.dW2
+        <span class="code-keyword">self</span>.b2 -= learning_rate * <span class="code-keyword">self</span>.db2
+        <span class="code-keyword">self</span>.W1 -= learning_rate * <span class="code-keyword">self</span>.dW1
+        <span class="code-keyword">self</span>.b1 -= learning_rate * <span class="code-keyword">self</span>.db1
+    
+    <span class="code-keyword">def</span> <span class="code-function">train</span>(<span class="code-keyword">self</span>, X, y, epochs=1000, learning_rate=0.1):
+        <span class="code-keyword">for</span> i <span class="code-keyword">in</span> range(epochs):
+            output = <span class="code-keyword">self</span>.forward(X)
+            <span class="code-keyword">self</span>.backward(X, y, output, learning_rate)
+            
+            <span class="code-comment"># Print loss every 100 epochs</span>
+            <span class="code-keyword">if</span> i % 100 == 0:
+                loss = np.mean(np.square(y - output))
+                print(f<span class="code-string">"Epoch {i}: Loss = {loss:.4f}"</span>)
+
+<span class="code-comment"># Example usage</span>
+<span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:
+    <span class="code-comment"># Create a simple dataset (XOR problem)</span>
+    X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+    y = np.array([[0], [1], [1], [0]])
+    
+    <span class="code-comment"># Create and train network</span>
+    nn = NeuralNetwork(2, 4, 1)
+    nn.train(X, y, epochs=1000, learning_rate=0.1)
+    
+    <span class="code-comment"># Test the trained network</span>
+    print(<span class="code-string">"\nPredictions after training:"</span>)
+    <span class="code-keyword">for</span> i <span class="code-keyword">in</span> range(len(X)):
+        prediction = nn.forward(X[i:i+1])
+        print(f<span class="code-string">"Input: {X[i]}, Prediction: {prediction[0][0]:.4f}"</span>)</code></pre>
+                                    </div>
+                                    
+                                    <div id="python-explanation" class="explanation">
+                                        <div class="p-4">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Code Explanation</h5>
+                                            <ul class="list-disc pl-5 text-ncair-dark">
+                                                <li><strong>Initialization</strong>: We initialize weights with small random values and biases with zeros</li>
+                                                <li><strong>Forward Pass</strong>: The input is passed through the network to compute the output</li>
+                                                <li><strong>Backward Pass</strong>: We compute gradients using the chain rule and update weights</li>
+                                                <li><strong>Activation Functions</strong>: We use tanh for the hidden layer and sigmoid for the output layer</li>
+                                                <li><strong>Training Loop</strong>: We iterate through the dataset multiple times (epochs)</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2 mt-6">📚 Using Deep Learning Frameworks</h4>
+                                    <p class="text-ncair-dark mb-4">While implementing from scratch is educational, in practice we use frameworks like TensorFlow or PyTorch:</p>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">TensorFlow/Keras Example</h5>
+                                            <div class="code-block">
+                                                <div class="code-header">tf_model.py</div>
+                                                <pre><code><span class="code-keyword">import</span> tensorflow <span class="code-keyword">as</span> tf
+
+<span class="code-comment"># Create a sequential model</span>
+model = tf.keras.Sequential([
+    tf.keras.layers.Dense(4, activation=<span class="code-string">'tanh'</span>, input_shape=(2,)),
+    tf.keras.layers.Dense(1, activation=<span class="code-string">'sigmoid'</span>)
+])
+
+<span class="code-comment"># Compile the model</span>
+model.compile(optimizer=<span class="code-string">'adam'</span>,
+              loss=<span class="code-string">'binary_crossentropy'</span>,
+              metrics=[<span class="code-string">'accuracy'</span>])
+
+<span class="code-comment"># Train the model</span>
+model.fit(X, y, epochs=100, verbose=0)
+
+<span class="code-comment"># Evaluate</span>
+predictions = model.predict(X)
+print(predictions)</code></pre>
+                                            </div>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">PyTorch Example</h5>
+                                            <div class="code-block">
+                                                <div class="code-header">torch_model.py</div>
+                                                <pre><code><span class="code-keyword">import</span> torch
+<span class="code-keyword">import</span> torch.nn <span class="code-keyword">as</span> nn
+
+<span class="code-keyword">class</span> <span class="code-function">Net</span>(nn.Module):
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(<span class="code-keyword">self</span>):
+        super(Net, <span class="code-keyword">self</span>).__init__()
+        <span class="code-keyword">self</span>.fc1 = nn.Linear(2, 4)
+        <span class="code-keyword">self</span>.fc2 = nn.Linear(4, 1)
+        <span class="code-keyword">self</span>.sigmoid = nn.Sigmoid()
+        <span class="code-keyword">self</span>.tanh = nn.Tanh()
+    
+    <span class="code-keyword">def</span> <span class="code-function">forward</span>(<span class="code-keyword">self</span>, x):
+        x = <span class="code-keyword">self</span>.tanh(<span class="code-keyword">self</span>.fc1(x))
+        x = <span class="code-keyword">self</span>.sigmoid(<span class="code-keyword">self</span>.fc2(x))
+        <span class="code-keyword">return</span> x
+
+<span class="code-comment"># Create model, loss function and optimizer</span>
+model = Net()
+criterion = nn.BCELoss()
+optimizer = torch.optim.Adam(model.parameters(), lr=0.1)
+
+<span class="code-comment"># Convert data to tensors</span>
+X_tensor = torch.tensor(X, dtype=torch.float32)
+y_tensor = torch.tensor(y, dtype=torch.float32)
+
+<span class="code-comment"># Training loop</span>
+<span class="code-keyword">for</span> epoch <span class="code-keyword">in</span> range(100):
+    optimizer.zero_grad()
+    outputs = model(X_tensor)
+    loss = criterion(outputs, y_tensor)
+    loss.backward()
+    optimizer.step()</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="exercise-box">
+                                        <h5 class="font-bold text-ncair-primary mb-2">🧠 Try It Yourself: Modify the Code</h5>
+                                        <p class="text-ncair-dark mb-2">In the from-scratch implementation, try changing the hidden layer size from 4 to 8 neurons. How does this affect the training time and final loss?</p>
+                                        <details class="mt-2">
+                                            <summary class="cursor-pointer text-ncair-primary font-medium">Show Expected Outcome</summary>
+                                            <p class="text-ncair-dark mt-2">With more neurons, the network has more capacity to learn complex patterns, which may lead to lower loss but could also increase the risk of overfitting if not regularized properly. Training time may increase slightly due to more parameters.</p>
+                                        </details>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-between">
+                                    <button class="prev-step bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        <i class="fas fa-arrow-left mr-2"></i> Previous
+                                    </button>
+                                    <button class="next-step bg-ncair-secondary hover:bg-orange-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        Next: Convolutional Neural Networks <i class="fas fa-arrow-right ml-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 6: Convolutional Neural Networks -->
+                    <div class="learning-path">
+                        <div class="flex items-start">
+                            <div class="bg-ncair-primary text-white rounded-full w-10 h-10 flex items-center justify-center font-bold mr-4 flex-shrink-0">6</div>
+                            <div class="w-full">
+                                <h3 class="text-xl font-bold text-ncair-primary mb-2">Convolutional Neural Networks (CNNs)</h3>
+                                
+                                <div class="concept-card bg-white p-6 rounded-lg shadow-md mb-4">
+                                    <h4 class="font-bold text-ncair-dark mb-2">👁️ What are CNNs?</h4>
+                                    <p class="text-ncair-dark mb-4">Convolutional Neural Networks are specialized deep learning models designed for processing grid-like data such as images. They use convolutional layers that preserve spatial relationships while learning hierarchical features.</p>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🧱 CNN Architecture</h4>
+                                    <p class="text-ncair-dark mb-4">A typical CNN consists of the following layers:</p>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 text-center">
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <div class="w-12 h-12 bg-ncair-primary rounded-full flex items-center justify-center text-white mx-auto mb-2">
+                                                <i class="fas fa-th"></i>
+                                            </div>
+                                            <h5 class="font-bold text-ncair-primary">Convolutional Layers</h5>
+                                            <p class="text-sm">Extract features using filters</p>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <div class="w-12 h-12 bg-ncair-primary rounded-full flex items-center justify-center text-white mx-auto mb-2">
+                                                <i class="fas fa-compress-alt"></i>
+                                            </div>
+                                            <h5 class="font-bold text-ncair-primary">Pooling Layers</h5>
+                                            <p class="text-sm">Reduce spatial dimensions</p>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <div class="w-12 h-12 bg-ncair-primary rounded-full flex items-center justify-center text-white mx-auto mb-2">
+                                                <i class="fas fa-times"></i>
+                                            </div>
+                                            <h5 class="font-bold text-ncair-primary">Activation Layers</h5>
+                                            <p class="text-sm">Introduce non-linearity</p>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <div class="w-12 h-12 bg-ncair-primary rounded-full flex items-center justify-center text-white mx-auto mb-2">
+                                                <i class="fas fa-network-wired"></i>
+                                            </div>
+                                            <h5 class="font-bold text-ncair-primary">Fully Connected</h5>
+                                            <p class="text-sm">Final classification</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🎯 Convolution Operation</h4>
+                                    <p class="text-ncair-dark mb-4">Convolution involves sliding a filter (kernel) across the input to produce a feature map:</p>
+                                    
+                                    <div class="bg-ncair-light p-4 rounded-lg mb-6">
+                                        <div class="flex justify-center flex-wrap">
+                                            <div class="cnn-filter">Input</div>
+                                            <div class="text-3xl mx-4 self-center">*</div>
+                                            <div class="cnn-filter">Kernel</div>
+                                            <div class="text-3xl mx-4 self-center">=</div>
+                                            <div class="cnn-filter">Feature Map</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">📊 CNN Implementation Example</h4>
+                                    <p class="text-ncair-dark mb-4">Here's how to implement a CNN for image classification using TensorFlow:</p>
+                                    
+                                    <div class="code-block mb-6">
+                                        <div class="code-header">cnn_mnist.py</div>
+                                        <pre><code><span class="code-keyword">import</span> tensorflow <span class="code-keyword">as</span> tf
+<span class="code-keyword">from</span> tensorflow.keras <span class="code-keyword">import</span> datasets, layers, models
+
+<span class="code-comment"># Load and preprocess data</span>
+(train_images, train_labels), (test_images, test_labels) = datasets.mnist.load_data()
+train_images = train_images.reshape((60000, 28, 28, 1)).astype(<span class="code-string">'float32'</span>) / 255
+test_images = test_images.reshape((10000, 28, 28, 1)).astype(<span class="code-string">'float32'</span>) / 255
+
+<span class="code-comment"># Create CNN model</span>
+model = models.Sequential()
+model.add(layers.Conv2D(32, (3, 3), activation=<span class="code-string">'relu'</span>, input_shape=(28, 28, 1)))
+model.add(layers.MaxPooling2D((2, 2)))
+model.add(layers.Conv2D(64, (3, 3), activation=<span class="code-string">'relu'</span>))
+model.add(layers.MaxPooling2D((2, 2)))
+model.add(layers.Conv2D(64, (3, 3), activation=<span class="code-string">'relu'</span>))
+model.add(layers.Flatten())
+model.add(layers.Dense(64, activation=<span class="code-string">'relu'</span>))
+model.add(layers.Dense(10, activation=<span class="code-string">'softmax'</span>))
+
+<span class="code-comment"># Compile and train</span>
+model.compile(optimizer=<span class="code-string">'adam'</span>,
+              loss=<span class="code-string">'sparse_categorical_crossentropy'</span>,
+              metrics=[<span class="code-string">'accuracy'</span>])
+
+history = model.fit(train_images, train_labels, epochs=5, 
+                    validation_data=(test_images, test_labels))
+
+<span class="code-comment"># Evaluate</span>
+test_loss, test_acc = model.evaluate(test_images, test_labels, verbose=2)
+print(f<span class="code-string">"Test accuracy: {test_acc}"</span>)</code></pre>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🔍 CNN Visualization</h4>
+                                    <p class="text-ncair-dark mb-4">CNNs learn hierarchical feature detectors. Early layers detect simple features like edges, while deeper layers detect more complex patterns:</p>
+                                    
+                                    <div class="bg-ncair-light p-4 rounded-lg mb-6">
+                                        <div class="flex justify-between items-center mb-4">
+                                            <h5 class="font-bold text-ncair-primary">Feature Visualization</h5>
+                                            <button id="visualize-cnn" class="bg-ncair-secondary hover:bg-orange-600 text-white px-4 py-1 rounded text-sm">
+                                                Generate Visualization
+                                            </button>
+                                        </div>
+                                        <div id="cnn-visualization" class="h-48 bg-white rounded flex items-center justify-center">
+                                            <p class="text-gray-500">CNN feature maps will appear here</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="cheat-sheet">
+                                        <h5 class="font-bold text-ncair-primary mb-2">📋 CNN Architecture Tips</h5>
+                                        <ul class="list-disc pl-5 text-ncair-dark">
+                                            <li>Start with small filters (3x3 or 5x5) for convolutional layers</li>
+                                            <li>Use pooling layers (MaxPooling) to reduce spatial dimensions</li>
+                                            <li>Increase filter numbers as you go deeper in the network</li>
+                                            <li>Use data augmentation to prevent overfitting</li>
+                                            <li>Consider using pre-trained models (transfer learning) for small datasets</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="exercise-box">
+                                        <h5 class="font-bold text-ncair-primary mb-2">🧠 Test Your Understanding</h5>
+                                        <p class="text-ncair-dark mb-2">What is the primary purpose of pooling layers in a CNN?</p>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="false">To increase the number of parameters</button>
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="false">To introduce non-linearity</button>
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="true">To reduce spatial dimensions and control overfitting</button>
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="false">To normalize the input data</button>
+                                        </div>
+                                        <div id="cnn-feedback" class="hidden mt-2 p-2 rounded bg-green-100 text-green-800">
+                                            <i class="fas fa-check-circle mr-1"></i> Correct! Pooling layers reduce spatial dimensions, which helps control overfitting and reduces computational requirements.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-between">
+                                    <button class="prev-step bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        <i class="fas fa-arrow-left mr-2"></i> Previous
+                                    </button>
+                                    <button class="next-step bg-ncair-secondary hover:bg-orange-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        Next: Recurrent Neural Networks <i class="fas fa-arrow-right ml-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 7: Recurrent Neural Networks -->
+                    <div class="learning-path">
+                        <div class="flex items-start">
+                            <div class="bg-ncair-primary text-white rounded-full w-10 h-10 flex items-center justify-center font-bold mr-4 flex-shrink-0">7</div>
+                            <div class="w-full">
+                                <h3 class="text-xl font-bold text-ncair-primary mb-2">Recurrent Neural Networks (RNNs)</h3>
+                                
+                                <div class="concept-card bg-white p-6 rounded-lg shadow-md mb-4">
+                                    <h4 class="font-bold text-ncair-dark mb-2">🔄 What are RNNs?</h4>
+                                    <p class="text-ncair-dark mb-4">Recurrent Neural Networks are designed for sequential data where the order matters. They have "memory" that captures information about what has been processed so far, making them ideal for time series, text, and speech data.</p>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🧠 RNN Architecture</h4>
+                                    <p class="text-ncair-dark mb-4">Unlike feedforward networks, RNNs have loops that allow information to persist:</p>
+                                    
+                                    <div class="flex justify-center mb-6">
+                                        <div class="rnn-cell">
+                                            RNN Cell
+                                            <div class="absolute -right-8 top-1/2 transform -translate-y-1/2">
+                                                <i class="fas fa-arrow-right"></i>
+                                            </div>
+                                            <div class="absolute -left-8 top-1/2 transform -translate-y-1/2">
+                                                <i class="fas fa-arrow-left"></i>
+                                            </div>
+                                            <div class="absolute top-0 -mt-8 left-1/2 transform -translate-x-1/2">
+                                                <i class="fas fa-arrow-down"></i>
+                                            </div>
+                                            <div class="absolute bottom-0 -mb-8 left-1/2 transform -translate-x-1/2">
+                                                <i class="fas fa-arrow-up"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">📈 RNN Variants</h4>
+                                    <p class="text-ncair-dark mb-4">Several RNN architectures have been developed to address limitations of vanilla RNNs:</p>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">LSTM</h5>
+                                            <p class="text-sm text-ncair-dark">Long Short-Term Memory networks have gated cells that can learn long-term dependencies</p>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">GRU</h5>
+                                            <p class="text-sm text-ncair-dark">Gated Recurrent Units are similar to LSTMs but with a simpler structure</p>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Bidirectional RNNs</h5>
+                                            <p class="text-sm text-ncair-dark">Process sequences in both directions for better context understanding</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">💬 Text Generation Example</h4>
+                                    <p class="text-ncair-dark mb-4">Here's how to implement a character-level text generator using an LSTM network:</p>
+                                    
+                                    <div class="code-block mb-6">
+                                        <div class="code-header">text_generator.py</div>
+                                        <pre><code><span class="code-keyword">import</span> tensorflow <span class="code-keyword">as</span> tf
+<span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np
+<span class="code-keyword">import</span> random
+
+<span class="code-comment"># Sample text data</span>
+text = open(<span class="code-string">'shakespeare.txt'</span>).read().lower()
+text = text[:10000]  <span class="code-comment"># Use first 10,000 characters</span>
+
+<span class="code-comment"># Create character mappings</span>
+chars = sorted(list(set(text)))
+char_to_idx = {c: i <span class="code-keyword">for</span> i, c <span class="code-keyword">in</span> enumerate(chars)}
+idx_to_char = {i: c <span class="code-keyword">for</span> i, c <span class="code-keyword">in</span> enumerate(chars)}
+
+<span class="code-comment"># Prepare training data</span>
+maxlen = 40  <span class="code-comment"># Length of input sequences</span>
+step = 3     <span class="code-comment"># Step between sequences</span>
+sentences = []
+next_chars = []
+
+<span class="code-keyword">for</span> i <span class="code-keyword">in</span> range(0, len(text) - maxlen, step):
+    sentences.append(text[i:i + maxlen])
+    next_chars.append(text[i + maxlen])
+
+<span class="code-comment"># Vectorize data</span>
+X = np.zeros((len(sentences), maxlen, len(chars)), dtype=np.bool)
+y = np.zeros((len(sentences), len(chars)), dtype=np.bool)
+
+<span class="code-keyword">for</span> i, sentence <span class="code-keyword">in</span> enumerate(sentences):
+    <span class="code-keyword">for</span> t, char <span class="code-keyword">in</span> enumerate(sentence):
+        X[i, t, char_to_idx[char]] = 1
+    y[i, char_to_idx[next_chars[i]]] = 1
+
+<span class="code-comment"># Build model</span>
+model = tf.keras.Sequential([
+    tf.keras.layers.LSTM(128, input_shape=(maxlen, len(chars))),
+    tf.keras.layers.Dense(len(chars), activation=<span class="code-string">'softmax'</span>)
+])
+
+model.compile(optimizer=<span class="code-string">'adam'</span>, loss=<span class="code-string">'categorical_crossentropy'</span>)
+
+<span class="code-comment"># Train model</span>
+model.fit(X, y, batch_size=128, epochs=20)
+
+<span class="code-comment"># Generate text</span>
+<span class="code-keyword">def</span> <span class="code-function">generate_text</span>(model, seed_text, length=100, diversity=1.0):
+    generated = seed_text
+    <span class="code-keyword">for</span> i <span class="code-keyword">in</span> range(length):
+        x = np.zeros((1, maxlen, len(chars)))
+        <span class="code-keyword">for</span> t, char <span class="code-keyword">in</span> enumerate(seed_text):
+            x[0, t, char_to_idx[char]] = 1
+        
+        preds = model.predict(x, verbose=0)[0]
+        next_index = sample(preds, diversity)
+        next_char = idx_to_char[next_index]
+        
+        generated += next_char
+        seed_text = seed_text[1:] + next_char
+    <span class="code-keyword">return</span> generated
+
+<span class="code-comment"># Test generation</span>
+print(generate_text(model, <span class="code-string">"the meaning of life is "</span>))</code></pre>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">📊 RNN Applications</h4>
+                                    <p class="text-ncair-dark mb-4">RNNs are used in various sequential data tasks:</p>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Natural Language Processing</h5>
+                                            <ul class="list-disc pl-5 text-sm text-ncair-dark">
+                                                <li>Machine Translation</li>
+                                                <li>Text Generation</li>
+                                                <li>Sentiment Analysis</li>
+                                                <li>Named Entity Recognition</li>
+                                            </ul>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Time Series Analysis</h5>
+                                            <ul class="list-disc pl-5 text-sm text-ncair-dark">
+                                                <li>Stock Price Prediction</li>
+                                                <li>Weather Forecasting</li>
+                                                <li>Energy Demand Forecasting</li>
+                                                <li>Anomaly Detection</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="exercise-box">
+                                        <h5 class="font-bold text-ncair-primary mb-2">🧠 Test Your Understanding</h5>
+                                        <p class="text-ncair-dark mb-2">What is the main challenge that LSTMs and GRUs were designed to address in traditional RNNs?</p>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="false">Computational efficiency</button>
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="true">The vanishing gradient problem in long sequences</button>
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="false">Handling high-dimensional input</button>
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="false">Parallel processing capabilities</button>
+                                        </div>
+                                        <div id="rnn-feedback" class="hidden mt-2 p-2 rounded bg-green-100 text-green-800">
+                                            <i class="fas fa-check-circle mr-1"></i> Correct! LSTMs and GRUs were designed to address the vanishing gradient problem, allowing them to learn long-term dependencies in sequences.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-between">
+                                    <button class="prev-step bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        <i class="fas fa-arrow-left mr-2"></i> Previous
+                                    </button>
+                                    <button class="next-step bg-ncair-secondary hover:bg-orange-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        Next: Advanced Architectures <i class="fas fa-arrow-right ml-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 8: Advanced Architectures -->
+                    <div class="learning-path">
+                        <div class="flex items-start">
+                            <div class="bg-ncair-primary text-white rounded-full w-10 h-10 flex items-center justify-center font-bold mr-4 flex-shrink-0">8</div>
+                            <div class="w-full">
+                                <h3 class="text-xl font-bold text-ncair-primary mb-2">Advanced Neural Network Architectures</h3>
+                                
+                                <div class="concept-card bg-white p-6 rounded-lg shadow-md mb-4">
+                                    <h4 class="font-bold text-ncair-dark mb-2">🚀 Beyond Basic Networks</h4>
+                                    <p class="text-ncair-dark mb-4">Modern deep learning has evolved beyond simple feedforward networks, CNNs, and RNNs. Let's explore some advanced architectures that power today's AI applications.</p>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🤖 Transformer Architecture</h4>
+                                    <p class="text-ncair-dark mb-4">Transformers have revolutionized natural language processing with their attention mechanism that weighs the importance of different parts of the input:</p>
+                                    
+                                    <div class="bg-ncair-light p-4 rounded-lg mb-6">
+                                        <div class="flex items-center justify-between mb-4">
+                                            <h5 class="font-bold text-ncair-primary">Attention Mechanism</h5>
+                                            <div class="text-sm text-ncair-dark">Query, Key, Value</div>
+                                        </div>
+                                        <div class="code-block">
+                                            <div class="code-header">attention.py</div>
+                                            <pre><code><span class="code-keyword">def</span> <span class="code-function">attention</span>(query, key, value, mask=None):
+    <span class="code-comment"># Calculate attention scores</span>
+    scores = tf.matmul(query, key, transpose_b=True)
+    
+    <span class="code-comment"># Scale scores</span>
+    depth = tf.cast(tf.shape(key)[-1], tf.float32)
+    scores /= tf.math.sqrt(depth)
+    
+    <span class="code-comment"># Apply mask (optional)</span>
+    <span class="code-keyword">if</span> mask <span class="code-keyword">is</span> <span class="code-keyword">not</span> None:
+        scores += (mask * -1e9)
+    
+    <span class="code-comment"># Softmax to get attention weights</span>
+    attention_weights = tf.nn.softmax(scores, axis=-1)
+    
+    <span class="code-comment"># Multiply weights by values</span>
+    output = tf.matmul(attention_weights, value)
+    <span class="code-keyword">return</span> output, attention_weights</code></pre>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🎨 Generative Adversarial Networks (GANs)</h4>
+                                    <p class="text-ncair-dark mb-4">GANs consist of two networks - a generator and a discriminator - that compete against each other, enabling the generation of realistic synthetic data:</p>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Generator</h5>
+                                            <p class="text-sm text-ncair-dark">Creates synthetic data from random noise</p>
+                                            <p class="text-xs font-mono bg-ncair-primary/10 p-2 rounded mt-2">G(z) → x̂</p>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Discriminator</h5>
+                                            <p class="text-sm text-ncair-dark">Distinguishes real from synthetic data</p>
+                                            <p class="text-xs font-mono bg-ncair-primary/10 p-2 rounded mt-2">D(x) → [0,1]</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🔍 Autoencoders</h4>
+                                    <p class="text-ncair-dark mb-4">Autoencoders learn efficient representations of data through compression and reconstruction, useful for dimensionality reduction and anomaly detection:</p>
+                                    
+                                    <div class="bg-ncair-light p-4 rounded-lg mb-6">
+                                        <div class="flex justify-between items-center">
+                                            <div class="text-center">
+                                                <div class="font-bold text-ncair-primary">Encoder</div>
+                                                <div class="text-sm">Input → Latent Space</div>
+                                            </div>
+                                            <i class="fas fa-arrow-right mx-4 text-ncair-primary"></i>
+                                            <div class="text-center">
+                                                <div class="font-bold text-ncair-primary">Bottleneck</div>
+                                                <div class="text-sm">Compressed Representation</div>
+                                            </div>
+                                            <i class="fas fa-arrow-right mx-4 text-ncair-primary"></i>
+                                            <div class="text-center">
+                                                <div class="font-bold text-ncair-primary">Decoder</div>
+                                                <div class="text-sm">Latent Space → Output</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🧠 Reinforcement Learning with Deep Networks</h4>
+                                    <p class="text-ncair-dark mb-4">Deep reinforcement learning combines neural networks with reinforcement learning, enabling AI systems to learn complex behaviors through trial and error:</p>
+                                    
+                                    <div class="code-block mb-6">
+                                        <div class="code-header">dqn.py</div>
+                                        <pre><code><span class="code-keyword">class</span> <span class="code-function">DQNAgent</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(<span class="code-keyword">self</span>, state_size, action_size):
+        <span class="code-keyword">self</span>.state_size = state_size
+        <span class="code-keyword">self</span>.action_size = action_size
+        <span class="code-keyword">self</span>.memory = deque(maxlen=2000)
+        <span class="code-keyword">self</span>.gamma = 0.95    <span class="code-comment"># discount rate</span>
+        <span class="code-keyword">self</span>.epsilon = 1.0  <span class="code-comment"># exploration rate</span>
+        <span class="code-keyword">self</span>.epsilon_min = 0.01
+        <span class="code-keyword">self</span>.epsilon_decay = 0.995
+        <span class="code-keyword">self</span>.model = <span class="code-keyword">self</span>._build_model()
+    
+    <span class="code-keyword">def</span> <span class="code-function">_build_model</span>(<span class="code-keyword">self</span>):
+        <span class="code-comment"># Neural Net for Deep-Q learning Model</span>
+        model = tf.keras.Sequential()
+        model.add(layers.Dense(24, input_dim=<span class="code-keyword">self</span>.state_size, activation=<span class="code-string">'relu'</span>))
+        model.add(layers.Dense(24, activation=<span class="code-string">'relu'</span>))
+        model.add(layers.Dense(<span class="code-keyword">self</span>.action_size, activation=<span class="code-string">'linear'</span>))
+        model.compile(loss=<span class="code-string">'mse'</span>, optimizer=tf.keras.optimizers.Adam(lr=0.001))
+        <span class="code-keyword">return</span> model
+    
+    <span class="code-keyword">def</span> <span class="code-function">act</span>(<span class="code-keyword">self</span>, state):
+        <span class="code-keyword">if</span> np.random.rand() <= <span class="code-keyword">self</span>.epsilon:
+            <span class="code-keyword">return</span> random.randrange(<span class="code-keyword">self</span>.action_size)
+        act_values = <span class="code-keyword">self</span>.model.predict(state)
+        <span class="code-keyword">return</span> np.argmax(act_values[0])</code></pre>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">📊 Comparing Advanced Architectures</h4>
+                                    <div class="cheat-sheet mb-6">
+                                        <h5 class="font-bold text-ncair-primary mb-2">📋 Architecture Selection Guide</h5>
+                                        <div class="overflow-x-auto">
+                                            <table class="min-w-full bg-white">
+                                                <thead>
+                                                    <tr class="bg-ncair-primary text-white">
+                                                        <th class="py-2 px-4 border">Architecture</th>
+                                                        <th class="py-2 px-4 border">Best For</th>
+                                                        <th class="py-2 px-4 border">Key Features</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="py-2 px-4 border">Transformers</td>
+                                                        <td class="py-2 px-4 border">NLP tasks, sequence modeling</td>
+                                                        <td class="py-2 px-4 border">Self-attention, parallel processing</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="py-2 px-4 border">GANs</td>
+                                                        <td class="py-2 px-4 border">Image generation, data augmentation</td>
+                                                        <td class="py-2 px-4 border">Adversarial training, realistic synthesis</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="py-2 px-4 border">Autoencoders</td>
+                                                        <td class="py-2 px-4 border">Dimensionality reduction, anomaly detection</td>
+                                                        <td class="py-2 px-4 border">Unsupervised learning, compression</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="py-2 px-4 border">Deep RL</td>
+                                                        <td class="py-2 px-4 border">Game playing, robotics, control systems</td>
+                                                        <td class="py-2 px-4 border">Trial-and-error learning, policy optimization</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="exercise-box">
+                                        <h5 class="font-bold text-ncair-primary mb-2">🧠 Test Your Understanding</h5>
+                                        <p class="text-ncair-dark mb-2">What is the key innovation in Transformer architectures that allows them to process sequences more effectively than RNNs?</p>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="false">Convolutional layers</button>
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="true">Self-attention mechanism</button>
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="false">Recurrent connections</button>
+                                            <button class="answer-btn bg-ncair-light hover:bg-ncair-primary/20 p-2 rounded border border-ncair-primary/30" data-correct="false">Generative adversarial training</button>
+                                        </div>
+                                        <div id="advanced-feedback" class="hidden mt-2 p-2 rounded bg-green-100 text-green-800">
+                                            <i class="fas fa-check-circle mr-1"></i> Correct! The self-attention mechanism allows Transformers to weigh the importance of different parts of the input sequence, enabling parallel processing and better handling of long-range dependencies.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-between">
+                                    <button class="prev-step bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        <i class="fas fa-arrow-left mr-2"></i> Previous
+                                    </button>
+                                    <button class="next-step bg-ncair-secondary hover:bg-orange-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        Next: Real-World Applications <i class="fas fa-arrow-right ml-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 9: Real-World Applications -->
+                    <div class="learning-path">
+                        <div class="flex items-start">
+                            <div class="bg-ncair-primary text-white rounded-full w-10 h-10 flex items-center justify-center font-bold mr-4 flex-shrink-0">9</div>
+                            <div class="w-full">
+                                <h3 class="text-xl font-bold text-ncair-primary mb-2">Real-World Applications</h3>
+                                
+                                <div class="concept-card bg-white p-6 rounded-lg shadow-md mb-4">
+                                    <h4 class="font-bold text-ncair-dark mb-2">🌍 Neural Networks in the Real World</h4>
+                                    <p class="text-ncair-dark mb-4">Neural networks have moved from research labs to powering countless real-world applications. Let's explore how they're transforming industries and solving complex problems.</p>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🏥 Healthcare Applications</h4>
+                                    <p class="text-ncair-dark mb-4">Neural networks are revolutionizing healthcare with improved diagnostics and treatment planning:</p>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <div class="flex items-center mb-2">
+                                                <div class="w-8 h-8 bg-ncair-primary rounded-full flex items-center justify-center text-white mr-2">
+                                                    <i class="fas fa-lungs"></i>
+                                                </div>
+                                                <h5 class="font-bold text-ncair-primary">Medical Imaging</h5>
+                                            </div>
+                                            <ul class="list-disc pl-5 text-sm text-ncair-dark">
+                                                <li>Detecting tumors in MRI/CT scans</li>
+                                                <li>Identifying diabetic retinopathy from retinal images</li>
+                                                <li>Classifying skin lesions for early cancer detection</li>
+                                            </ul>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <div class="flex items-center mb-2">
+                                                <div class="w-8 h-8 bg-ncair-primary rounded-full flex items-center justify-center text-white mr-2">
+                                                    <i class="fas fa-pills"></i>
+                                                </div>
+                                                <h5 class="font-bold text-ncair-primary">Drug Discovery</h5>
+                                            </div>
+                                            <ul class="list-disc pl-5 text-sm text-ncair-dark">
+                                                <li>Predicting molecular properties</li>
+                                                <li>Identifying potential drug candidates</li>
+                                                <li>Optimizing chemical compounds</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🚗 Autonomous Systems</h4>
+                                    <p class="text-ncair-dark mb-4">Self-driving cars and other autonomous systems rely heavily on neural networks for perception and decision-making:</p>
+                                    
+                                    <div class="bg-ncair-light p-4 rounded-lg mb-6">
+                                        <div class="flex flex-col md:flex-row justify-between items-center">
+                                            <div class="mb-4 md:mb-0 md:mr-4">
+                                                <h5 class="font-bold text-ncair-primary mb-2">Perception System</h5>
+                                                <ul class="list-disc pl-5 text-sm text-ncair-dark">
+                                                    <li>Object detection (cars, pedestrians, signs)</li>
+                                                    <li>Semantic segmentation of road scenes</li>
+                                                    <li>Depth estimation from monocular cameras</li>
+                                                </ul>
+                                            </div>
+                                            <div class="mb-4 md:mb-0 md:mr-4">
+                                                <h5 class="font-bold text-ncair-primary mb-2">Decision System</h5>
+                                                <ul class="list-disc pl-5 text-sm text-ncair-dark">
+                                                    <li>Path planning and trajectory prediction</li>
+                                                    <li>Reinforcement learning for driving policy</li>
+                                                    <li>End-to-end driving systems</li>
+                                                </ul>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-bold text-ncair-primary mb-2">Control System</h5>
+                                                <ul class="list-disc pl-5 text-sm text-ncair-dark">
+                                                    <li>Steering, acceleration, braking control</li>
+                                                    <li>Adaptive cruise control</li>
+                                                    <li>Emergency collision avoidance</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">💬 Natural Language Processing</h4>
+                                    <p class="text-ncair-dark mb-4">Neural networks have transformed how machines understand and generate human language:</p>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                                        <div class="bg-ncair-light p-4 rounded-lg text-center">
+                                            <div class="w-12 h-12 bg-ncair-primary rounded-full flex items-center justify-center text-white mx-auto mb-2">
+                                                <i class="fas fa-language"></i>
+                                            </div>
+                                            <h5 class="font-bold text-ncair-primary">Translation</h5>
+                                            <p class="text-sm text-ncair-dark">Real-time language translation with context awareness</p>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg text-center">
+                                            <div class="w-12 h-12 bg-ncair-primary rounded-full flex items-center justify-center text-white mx-auto mb-2">
+                                                <i class="fas fa-robot"></i>
+                                            </div>
+                                            <h5 class="font-bold text-ncair-primary">Chatbots</h5>
+                                            <p class="text-sm text-ncair-dark">Conversational agents for customer service and support</p>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg text-center">
+                                            <div class="w-12 h-12 bg-ncair-primary rounded-full flex items-center justify-center text-white mx-auto mb-2">
+                                                <i class="fas fa-feather"></i>
+                                            </div>
+                                            <h5 class="font-bold text-ncair-primary">Content Generation</h5>
+                                            <p class="text-sm text-ncair-dark">Writing assistance, code generation, and creative writing</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">📈 Business and Finance</h4>
+                                    <p class="text-ncair-dark mb-4">Neural networks are transforming business operations and financial services:</p>
+                                    
+                                    <div class="bg-ncair-light p-4 rounded-lg mb-6">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div>
+                                                <h5 class="font-bold text-ncair-primary mb-2">Financial Services</h5>
+                                                <ul class="list-disc pl-5 text-sm text-ncair-dark">
+                                                    <li>Fraud detection in credit card transactions</li>
+                                                    <li>Algorithmic trading and market prediction</li>
+                                                    <li>Credit risk assessment and loan approval</li>
+                                                    <li>Personalized financial advice (robo-advisors)</li>
+                                                </ul>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-bold text-ncair-primary mb-2">Business Operations</h5>
+                                                <ul class="list-disc pl-5 text-sm text-ncair-dark">
+                                                    <li>Customer churn prediction</li>
+                                                    <li>Demand forecasting and inventory management</li>
+                                                    <li>Personalized marketing recommendations</li>
+                                                    <li>Supply chain optimization</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🎯 Case Study: Nigerian Applications</h4>
+                                    <p class="text-ncair-dark mb-4">Neural networks are being applied to solve unique challenges in Nigeria and across Africa:</p>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                        <div class="project-card">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Agriculture</h5>
+                                            <p class="text-sm text-ncair-dark">Crop disease detection using smartphone cameras, yield prediction, and precision agriculture for smallholder farmers.</p>
+                                        </div>
+                                        <div class="project-card">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Healthcare Access</h5>
+                                            <p class="text-sm text-ncair-dark">Telemedicine platforms with AI diagnostics for remote areas with limited access to medical specialists.</p>
+                                        </div>
+                                        <div class="project-card">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Financial Inclusion</h5>
+                                            <p class="text-sm text-ncair-dark">Alternative credit scoring using mobile money data to serve the unbanked population.</p>
+                                        </div>
+                                        <div class="project-card">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Local Language NLP</h5>
+                                            <p class="text-sm text-ncair-dark">Speech recognition and natural language processing for indigenous Nigerian languages.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="exercise-box">
+                                        <h5 class="font-bold text-ncair-primary mb-2">🧠 Think About It</h5>
+                                        <p class="text-ncair-dark mb-2">What unique Nigerian or African problem could you solve with neural networks? Consider challenges in agriculture, healthcare, education, or transportation that are specific to your local context.</p>
+                                        <textarea class="w-full p-3 border border-ncair-primary/30 rounded mt-2" rows="3" placeholder="Describe your idea here..."></textarea>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-between">
+                                    <button class="prev-step bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        <i class="fas fa-arrow-left mr-2"></i> Previous
+                                    </button>
+                                    <button class="next-step bg-ncair-secondary hover:bg-orange-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        Next: Final Project <i class="fas fa-arrow-right ml-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 10: Final Project -->
+                    <div class="learning-path">
+                        <div class="flex items-start">
+                            <div class="bg-ncair-primary text-white rounded-full w-10 h-10 flex items-center justify-center font-bold mr-4 flex-shrink-0">10</div>
+                            <div class="w-full">
+                                <h3 class="text-xl font-bold text-ncair-primary mb-2">Final Project: Complete Neural Network Solution</h3>
+                                
+                                <div class="concept-card bg-white p-6 rounded-lg shadow-md mb-4">
+                                    <h4 class="font-bold text-ncair-dark mb-2">🎓 Apply Your Knowledge</h4>
+                                    <p class="text-ncair-dark mb-4">Now it's time to apply everything you've learned by building a complete neural network project from start to finish. This project will demonstrate your mastery of neural network concepts and implementation skills.</p>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">📋 Project Options</h4>
+                                    <p class="text-ncair-dark mb-4">Choose one of the following projects based on your interests:</p>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                        <div class="project-card">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Image Classification</h5>
+                                            <p class="text-sm text-ncair-dark mb-2">Build a CNN to classify images of Nigerian cultural artifacts, clothing, or food.</p>
+                                            <ul class="list-disc pl-5 text-xs text-ncair-dark">
+                                                <li>Dataset: Curate your own or use augmented existing datasets</li>
+                                                <li>Model: CNN with transfer learning</li>
+                                                <li>Evaluation: Accuracy, precision, recall</li>
+                                            </ul>
+                                        </div>
+                                        <div class="project-card">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Text Sentiment Analysis</h5>
+                                            <p class="text-sm text-ncair-dark mb-2">Create a model to analyze sentiment in Nigerian social media posts or product reviews.</p>
+                                            <ul class="list-disc pl-5 text-xs text-ncair-dark">
+                                                <li>Dataset: Nigerian Twitter data or review sites</li>
+                                                <li>Model: LSTM or Transformer-based</li>
+                                                <li>Evaluation: F1-score, accuracy</li>
+                                            </ul>
+                                        </div>
+                                        <div class="project-card">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Predictive Maintenance</h5>
+                                            <p class="text-sm text-ncair-dark mb-2">Develop a model to predict equipment failures for Nigerian manufacturing or energy companies.</p>
+                                            <ul class="list-disc pl-5 text-xs text-ncair-dark">
+                                                <li>Dataset: Sensor data (simulated or real)</li>
+                                                <li>Model: RNN or 1D CNN for time series</li>
+                                                <li>Evaluation: Precision, recall, F1-score</li>
+                                            </ul>
+                                        </div>
+                                        <div class="project-card">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Language Translation</h5>
+                                            <p class="text-sm text-ncair-dark mb-2">Build a translation model between English and a Nigerian language.</p>
+                                            <ul class="list-disc pl-5 text-xs text-ncair-dark">
+                                                <li>Dataset: Parallel text corpus</li>
+                                                <li>Model: Sequence-to-sequence with attention</li>
+                                                <li>Evaluation: BLEU score, human evaluation</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">🛠️ Project Implementation Guide</h4>
+                                    <p class="text-ncair-dark mb-4">Follow these steps to complete your project successfully:</p>
+                                    
+                                    <div class="bg-ncair-light p-4 rounded-lg mb-6">
+                                        <div class="flex flex-col space-y-4">
+                                            <div class="flex items-start">
+                                                <div class="bg-ncair-primary text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">1</div>
+                                                <div>
+                                                    <h5 class="font-bold text-ncair-primary">Problem Definition</h5>
+                                                    <p class="text-sm text-ncair-dark">Clearly define the problem, objectives, and success metrics.</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start">
+                                                <div class="bg-ncair-primary text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">2</div>
+                                                <div>
+                                                    <h5 class="font-bold text-ncair-primary">Data Collection & Preparation</h5>
+                                                    <p class="text-sm text-ncair-dark">Gather, clean, and preprocess your data. Perform exploratory data analysis.</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start">
+                                                <div class="bg-ncair-primary text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">3</div>
+                                                <div>
+                                                    <h5 class="font-bold text-ncair-primary">Model Selection & Training</h5>
+                                                    <p class="text-sm text-ncair-dark">Choose appropriate architecture, train your model, and tune hyperparameters.</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start">
+                                                <div class="bg-ncair-primary text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">4</div>
+                                                <div>
+                                                    <h5 class="font-bold text-ncair-primary">Evaluation</h5>
+                                                    <p class="text-sm text-ncair-dark">Thoroughly evaluate your model using appropriate metrics and validation techniques.</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start">
+                                                <div class="bg-ncair-primary text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 flex-shrink-0">5</div>
+                                                <div>
+                                                    <h5 class="font-bold text-ncair-primary">Deployment & Documentation</h5>
+                                                    <p class="text-sm text-ncair-dark">Create a simple deployment and document your process and results.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">📝 Project Template</h4>
+                                    <p class="text-ncair-dark mb-4">Use this template to structure your project:</p>
+                                    
+                                    <div class="code-block mb-6">
+                                        <div class="code-header">project_structure.txt</div>
+                                        <pre><code>my_neural_network_project/
+│
+├── data/
+│   ├── raw/                 # Raw data files
+│   ├── processed/           # Processed and cleaned data
+│   └── README.md           # Data documentation
+│
+├── notebooks/
+│   ├── 01_eda.ipynb        # Exploratory data analysis
+│   ├── 02_preprocessing.ipynb  # Data preprocessing
+│   ├── 03_model_training.ipynb # Model training experiments
+│   └── 04_evaluation.ipynb     # Model evaluation
+│
+├── src/
+│   ├── data_processing.py   # Data loading and preprocessing functions
+│   ├── model.py            # Model architecture definition
+│   ├── train.py            # Training script
+│   └── utils.py            # Utility functions
+│
+├── models/                  # Saved model files
+├── reports/                 # Generated reports and visualizations
+├── requirements.txt         # Project dependencies
+└── README.md               # Project documentation</code></pre>
+                                    </div>
+                                    
+                                    <h4 class="font-bold text-ncair-dark mb-2">✅ Success Criteria</h4>
+                                    <p class="text-ncair-dark mb-4">Your project will be evaluated based on the following criteria:</p>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Technical Implementation (50%)</h5>
+                                            <ul class="list-disc pl-5 text-sm text-ncair-dark">
+                                                <li>Appropriate model architecture selection</li>
+                                                <li>Proper training and validation procedures</li>
+                                                <li>Effective hyperparameter tuning</li>
+                                                <li>Thorough model evaluation</li>
+                                            </ul>
+                                        </div>
+                                        <div class="bg-ncair-light p-4 rounded-lg">
+                                            <h5 class="font-bold text-ncair-primary mb-2">Documentation & Presentation (50%)</h5>
+                                            <ul class="list-disc pl-5 text-sm text-ncair-dark">
+                                                <li>Clear problem definition and methodology</li>
+                                                <li>Comprehensive code documentation</li>
+                                                <li>Insightful results analysis and visualization</li>
+                                                <li>Professional project presentation</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="certificate">
+                                        <h4 class="text-2xl font-bold mb-2">NITDA/NCAIR Neural Networks Mastery Certificate</h4>
+                                        <p class="mb-4">Complete your final project to earn your certificate of mastery</p>
+                                        <div class="bg-white text-ncair-primary p-4 rounded-lg inline-block">
+                                            <i class="fas fa-award text-4xl mb-2"></i>
+                                            <p class="font-bold">Neural Networks Expert</p>
+                                            <p class="text-sm">Awarded upon successful completion</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="exercise-box">
+                                        <h5 class="font-bold text-ncair-primary mb-2">🚀 Get Started</h5>
+                                        <p class="text-ncair-dark mb-2">Select your project idea and begin working on it. Remember to apply all the concepts you've learned throughout this course.</p>
+                                        <div class="mt-4">
+                                            <button id="download-project-guide" class="bg-ncair-primary hover:bg-blue-800 text-white px-4 py-2 rounded mr-2">
+                                                <i class="fas fa-download mr-1"></i> Download Project Guide
+                                            </button>
+                                            <button id="view-example-projects" class="bg-ncair-secondary hover:bg-orange-700 text-white px-4 py-2 rounded">
+                                                <i class="fas fa-eye mr-1"></i> View Example Projects
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-between">
+                                    <button class="prev-step bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-full font-medium transition">
+                                        <i class="fas fa-arrow-left mr-2"></i> Previous
+                                    </button>
+                                    <button class="restart-journey bg-ncair-accent hover:bg-green-700 text-white px-6 py-2 rounded-full font-medium transition">
+                                        <i class="fas fa-redo mr-2"></i> Restart Journey
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-ncair-dark text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4">NITDA/NCAIR ML Mastery Portal</h3>
+                    <p class="text-gray-400">A revolutionary educational platform for building Nigeria's AI capabilities through comprehensive machine learning education.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Courses</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Learning Path</a></li>
+                        <li><a href="./Quize.html" class="text-gray-400 hover:text-white transition">Resources</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact</h3>
+                    <p class="text-gray-400 mb-2"><i class="fas fa-map-marker-alt mr-2"></i> Abuja, Nigeria</p>
+                    <p class="text-gray-400 mb-2"><i class="fas fa-envelope mr-2"></i> nuhumuhammaddatti@gmail.com</p>
+                    <p class="text-gray-400"><i class="fas fa-phone mr-2"></i> +234 808 844 0095</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 NITDA/NCAIR. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const startButton = document.getElementById('startLearning');
+            const nextButtons = document.querySelectorAll('.next-step');
+            const prevButtons = document.querySelectorAll('.prev-step');
+            const restartButton = document.querySelector('.restart-journey');
+            const learningPaths = document.querySelectorAll('.learning-path');
+            const progressBar = document.querySelector('.progress-bar');
+            
+            // Draw simple neural network diagram
+            function drawNeuralNetwork() {
+                const container = document.getElementById('simple-neural-network');
+                container.innerHTML = '';
+                
+                // Create layers
+                const layers = [
+                    {x: 50, neurons: 3, label: 'Input Layer'},
+                    {x: 160, neurons: 4, label: 'Hidden Layer 1'},
+                    {x: 300, neurons: 3, label: 'Hidden Layer 2'},
+                    {x: 450, neurons: 2, label: 'Output Layer'}
+                ];
+                
+                // Draw neurons and connections
+                for (let l = 0; l < layers.length; l++) {
+                    const layer = layers[l];
+                    const neuronCount = layer.neurons;
+                    const ySpacing = 250 / (neuronCount + 1);
+                    
+                    // Draw label
+                    const label = document.createElement('div');
+                    label.className = 'layer-label';
+                    label.style.left = `${layer.x - 25}px`;
+                    label.style.top = '300px';
+                    label.textContent = layer.label;
+                    container.appendChild(label);
+                    
+                    for (let n = 0; n < neuronCount; n++) {
+                        const yPos = 30 + (n + 1) * ySpacing;
+                        
+                        // Draw neuron
+                        const neuron = document.createElement('div');
+                        neuron.className = 'neuron';
+                        neuron.style.left = `${layer.x}px`;
+                        neuron.style.top = `${yPos}px`;
+                        neuron.textContent = '○';
+                        container.appendChild(neuron);
+                        
+                        // Draw connections to next layer
+                        if (l < layers.length - 1) {
+                            const nextLayer = layers[l + 1];
+                            const nextNeuronCount = nextLayer.neurons;
+                            const nextYSpacing = 250 / (nextNeuronCount + 1);
+                            
+                            for (let nn = 0; nn < nextNeuronCount; nn++) {
+                                const nextYPos = 30 + (nn + 1) * nextYSpacing;
+                                
+                                const connection = document.createElement('div');
+                                connection.className = 'connection';
+                                
+                                const x1 = layer.x + 30;
+                                const y1 = yPos + 30;
+                                const x2 = nextLayer.x;
+                                const y2 = nextYPos + 30;
+                                
+                                const length = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+                                const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+                                
+                                connection.style.width = `${length}px`;
+                                connection.style.left = `${x1}px`;
+                                connection.style.top = `${y1}px`;
+                                connection.style.transform = `rotate(${angle}deg)`;
+                                connection.style.opacity = '0.3';
+                                
+                                container.appendChild(connection);
+                            }
+                        }
+                    }
+                }
+            }
+            
+            // Create activation function charts
+            function createActivationCharts() {
+                // ReLU chart
+                const reluCtx = document.getElementById('relu-chart').getContext('2d');
+                const reluData = {
+                    labels: Array.from({length: 21}, (_, i) => i - 10),
+                    datasets: [{
+                        label: 'ReLU',
+                        data: Array.from({length: 21}, (_, i) => Math.max(0, i - 10)),
+                        borderColor: '#0C4DA2',
+                        tension: 0.1,
+                        fill: false
+                    }]
+                };
+                new Chart(reluCtx, {
+                    type: 'line',
+                    data: reluData,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: true, title: { display: true, text: 'f(x)' } },
+                            x: { title: { display: true, text: 'x' } }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            title: { display: true, text: 'ReLU Activation' }
+                        }
+                    }
+                });
+                
+                // Sigmoid chart
+                const sigmoidCtx = document.getElementById('sigmoid-chart').getContext('2d');
+                const sigmoidData = {
+                    labels: Array.from({length: 21}, (_, i) => i - 10),
+                    datasets: [{
+                        label: 'Sigmoid',
+                        data: Array.from({length: 21}, (_, i) => 1 / (1 + Math.exp(-(i - 10)))),
+                        borderColor: '#0C4DA2',
+                        tension: 0.1,
+                        fill: false
+                    }]
+                };
+                new Chart(sigmoidCtx, {
+                    type: 'line',
+                    data: sigmoidData,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: false, title: { display: true, text: 'f(x)' } },
+                            x: { title: { display: true, text: 'x' } }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            title: { display: true, text: 'Sigmoid Activation' }
+                        }
+                    }
+                });
+                
+                // Tanh chart
+                const tanhCtx = document.getElementById('tanh-chart').getContext('2d');
+                const tanhData = {
+                    labels: Array.from({length: 21}, (_, i) => i - 10),
+                    datasets: [{
+                        label: 'Tanh',
+                        data: Array.from({length: 21}, (_, i) => Math.tanh(i - 10)),
+                        borderColor: '#0C4DA2',
+                        tension: 0.1,
+                        fill: false
+                    }]
+                };
+                new Chart(tanhCtx, {
+                    type: 'line',
+                    data: tanhData,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: false, title: { display: true, text: 'f(x)' } },
+                            x: { title: { display: true, text: 'x' } }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            title: { display: true, text: 'Tanh Activation' }
+                        }
+                    }
+                });
+            }
+            
+            // Create gradient descent visualization
+            function createGradientDescentChart() {
+                const ctx = document.getElementById('gradient-descent-chart').getContext('2d');
+                
+                // Create sample data for a loss function
+                const lossData = [];
+                for (let x = 0; x <= 10; x += 0.1) {
+                    lossData.push({x: x, y: Math.pow(x-5, 2) + 2});
+                }
+                
+                new Chart(ctx, {
+                    type: 'scatter',
+                    data: {
+                        datasets: [{
+                            label: 'Loss Function',
+                            data: lossData,
+                            showLine: true,
+                            borderColor: '#0C4DA2',
+                            backgroundColor: 'rgba(12, 77, 162, 0.1)',
+                            pointRadius: 0,
+                            fill: true
+                        }, {
+                            label: 'Gradient Descent Steps',
+                            data: [{x: 9, y: Math.pow(9-5, 2) + 2}],
+                            pointRadius: 5,
+                            pointBackgroundColor: '#FF6B00'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { 
+                                beginAtZero: true,
+                                title: { display: true, text: 'Loss' }
+                            },
+                            x: { 
+                                title: { display: true, text: 'Weight Value' }
+                            }
+                        },
+                        plugins: {
+                            title: { display: true, text: 'Gradient Descent Optimization' }
+                        }
+                    }
+                });
+            }
+            
+            // Setup training simulation
+            function setupTrainingSimulation() {
+                const learningRateSlider = document.getElementById('learning-rate-slider');
+                const batchSizeSlider = document.getElementById('batch-size-slider');
+                const epochsSlider = document.getElementById('epochs-slider');
+                const learningRateValue = document.getElementById('learning-rate-value');
+                const batchSizeValue = document.getElementById('batch-size-value');
+                const epochsValue = document.getElementById('epochs-value');
+                const startTrainingBtn = document.getElementById('start-training');
+                
+                // Update slider values
+                learningRateSlider.addEventListener('input', () => {
+                    learningRateValue.textContent = learningRateSlider.value;
+                });
+                
+                batchSizeSlider.addEventListener('input', () => {
+                    batchSizeValue.textContent = batchSizeSlider.value;
+                });
+                
+                epochsSlider.addEventListener('input', () => {
+                    epochsValue.textContent = epochsSlider.value;
+                });
+                
+                // Training simulation
+                startTrainingBtn.addEventListener('click', () => {
+                    const learningRate = parseFloat(learningRateSlider.value);
+                    const batchSize = parseInt(batchSizeSlider.value);
+                    const epochs = parseInt(epochsSlider.value);
+                    
+                    simulateTraining(learningRate, batchSize, epochs);
+                });
+            }
+            
+            // Simulate training process
+            function simulateTraining(learningRate, batchSize, epochs) {
+                const ctx = document.getElementById('training-chart').getContext('2d');
+                
+                // Generate sample training data
+                const lossData = [];
+                const accuracyData = [];
+                const valLossData = [];
+                const valAccuracyData = [];
+                
+                // Base performance based on parameters
+                const basePerformance = 0.8 - (learningRate > 0.05 ? 0.2 : 0) + (batchSize < 32 ? 0.1 : 0);
+                
+                for (let i = 0; i < epochs; i++) {
+                    // Simulate training progress
+                    const progress = i / epochs;
+                    const noise = (Math.random() - 0.5) * 0.1;
+                    
+                    // Training loss decreases over time
+                    lossData.push({x: i, y: Math.max(0.1, 1.0 - progress * 0.9 + noise)});
+                    
+                    // Training accuracy increases over time
+                    accuracyData.push({x: i, y: Math.min(0.98, basePerformance + progress * 0.5 + noise)});
+                    
+                    // Validation loss (similar pattern but with more noise)
+                    valLossData.push({x: i, y: Math.max(0.15, 1.1 - progress * 0.85 + noise * 1.5)});
+                    
+                    // Validation accuracy
+                    valAccuracyData.push({x: i, y: Math.min(0.95, basePerformance - 0.1 + progress * 0.45 + noise * 1.2)});
+                }
+                
+                // Create chart
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [
+                            {
+                                label: 'Training Loss',
+                                data: lossData,
+                                borderColor: '#0C4DA2',
+                                yAxisID: 'y',
+                                pointRadius: 0
+                            },
+                            {
+                                label: 'Validation Loss',
+                                data: valLossData,
+                                borderColor: '#FF6B00',
+                                yAxisID: 'y',
+                                pointRadius: 0
+                            },
+                            {
+                                label: 'Training Accuracy',
+                                data: accuracyData,
+                                borderColor: '#00A651',
+                                yAxisID: 'y1',
+                                pointRadius: 0
+                            },
+                            {
+                                label: 'Validation Accuracy',
+                                data: valAccuracyData,
+                                borderColor: '#8A2BE2',
+                                yAxisID: 'y1',
+                                pointRadius: 0
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Epochs'
+                                }
+                            },
+                            y: {
+                                type: 'linear',
+                                display: true,
+                                position: 'left',
+                                title: {
+                                    display: true,
+                                    text: 'Loss'
+                                },
+                                min: 0
+                            },
+                            y1: {
+                                type: 'linear',
+                                display: true,
+                                position: 'right',
+                                title: {
+                                    display: true,
+                                    text: 'Accuracy'
+                                },
+                                min: 0,
+                                max: 1,
+                                grid: {
+                                    drawOnChartArea: false
+                                }
+                            }
+                        },
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Training Progress'
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Answer buttons
+            const answerButtons = document.querySelectorAll('.answer-btn');
+            
+            answerButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const isCorrect = this.getAttribute('data-correct') === 'true';
+                    const feedback = this.closest('.exercise-box').querySelector('.hidden');
+                    
+                    if (isCorrect) {
+                        this.classList.add('bg-green-100', 'border-green-500');
+                        this.classList.remove('bg-ncair-light', 'border-ncair-primary/30');
+                        
+                        if (feedback) {
+                            feedback.classList.remove('hidden');
+                        }
+                    } else {
+                        this.classList.add('bg-red-100', 'border-red-500');
+                        this.classList.remove('bg-ncair-light', 'border-ncair-primary/30');
+                    }
+                });
+            });
+            
+            // Draw neural network when page loads
+            drawNeuralNetwork();
+            createActivationCharts();
+            createGradientDescentChart();
+            setupTrainingSimulation();
+            
+            // Toggle code explanations
+            window.toggleExplanation = function(id) {
+                const explanation = document.getElementById(id);
+                explanation.classList.toggle('open');
+                
+                const button = explanation.previousElementSibling.querySelector('button');
+                const icon = button.querySelector('i');
+                
+                if (explanation.classList.contains('open')) {
+                    button.innerHTML = 'Collapse Explanation <i class="fas fa-chevron-up ml-1"></i>';
+                } else {
+                    button.innerHTML = 'Explain Code <i class="fas fa-chevron-down ml-1"></i>';
+                }
+            };
+            
+            // Start learning journey
+            startButton.addEventListener('click', function() {
+                document.querySelector('.learning-path.active').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            });
+            
+            // Next step buttons
+            nextButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const currentActive = document.querySelector('.learning-path.active');
+                    const nextSibling = currentActive.nextElementSibling;
+                    
+                    if (nextSibling && nextSibling.classList.contains('learning-path')) {
+                        currentActive.classList.remove('active');
+                        nextSibling.classList.add('active');
+                        
+                        // Update progress bar
+                        const totalSteps = learningPaths.length;
+                        const completedSteps = Array.from(learningPaths).indexOf(nextSibling);
+                        progressBar.style.width = `${(completedSteps / (totalSteps - 1)) * 100}%`;
+                        
+                        nextSibling.scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                    }
+                });
+            });
+            
+            // Previous step buttons
+            prevButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const currentActive = document.querySelector('.learning-path.active');
+                    const prevSibling = currentActive.previousElementSibling;
+                    
+                    if (prevSibling && prevSibling.classList.contains('learning-path')) {
+                        currentActive.classList.remove('active');
+                        prevSibling.classList.add('active');
+                        
+                        // Update progress bar
+                        const totalSteps = learningPaths.length;
+                        const completedSteps = Array.from(learningPaths).indexOf(prevSibling);
+                        progressBar.style.width = `${(completedSteps / (totalSteps - 1)) * 100}%`;
+                        
+                        prevSibling.scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                    }
+                });
+            });
+            
+            // Restart journey
+            if (restartButton) {
+                restartButton.addEventListener('click', function() {
+                    learningPaths.forEach(path => path.classList.remove('active'));
+                    learningPaths[0].classList.add('active');
+                    progressBar.style.width = '0%';
+                    
+                    learningPaths[0].scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                });
+            }
+            
+            // CNN visualization button
+            const visualizeCnnBtn = document.getElementById('visualize-cnn');
+            if (visualizeCnnBtn) {
+                visualizeCnnBtn.addEventListener('click', function() {
+                    const visualization = document.getElementById('cnn-visualization');
+                    visualization.innerHTML = '<p class="text-green-600">Generating CNN feature maps visualization...</p>';
+                    
+                    // Simulate loading
+                    setTimeout(() => {
+                        visualization.innerHTML = `
+                            <div class="text-center">
+                                <div class="inline-block bg-gray-100 p-2 rounded-lg mb-2">
+                                    <div class="grid grid-cols-4 gap-1">
+                                        ${Array.from({length: 16}, () => 
+                                            `<div class="w-4 h-4 bg-blue-500 opacity-70"></div>`
+                                        ).join('')}
+                                    </div>
+                                </div>
+                                <p class="text-xs text-gray-600">CNN Feature Maps Visualization</p>
+                            </div>
+                        `;
+                    }, 1500);
+                });
+            }
+            
+            // Download project guide button
+            const downloadGuideBtn = document.getElementById('download-project-guide');
+            if (downloadGuideBtn) {
+                downloadGuideBtn.addEventListener('click', function() {
+                    alert('Project guide download started! This would download a PDF in a real implementation.');
+                });
+            }
+            
+            // View example projects button
+            const viewExamplesBtn = document.getElementById('view-example-projects');
+            if (viewExamplesBtn) {
+                viewExamplesBtn.addEventListener('click', function() {
+                    alert('Opening example projects gallery... This would show example projects in a real implementation.');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
